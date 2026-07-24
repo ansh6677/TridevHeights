@@ -40,7 +40,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   );
 
   readonly roomTypes = [
-    { value: 'all', label: 'Any room' },
+    { value: 'all', label: 'Select room' },
     { value: 'triple', label: 'Triple sharing' },
     { value: 'twin', label: 'Double sharing' },
     { value: 'single', label: 'Single (private)' }

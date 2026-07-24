@@ -104,7 +104,7 @@ export class DataService {
       priceAc: 10000,
       deposit: 8000,
       size: '180 sq ft',
-      rating: 4.9,
+      rating: 4.4,
       reviews: 132,
       image: 'images/rooms/double-sharing-5.jpg',
       gallery: [
@@ -141,7 +141,7 @@ export class DataService {
       priceAc: 18000,
       deposit: 16000,
       size: '140 sq ft',
-      rating: 4.9,
+      rating: 4.4,
       reviews: 74,
       image: 'images/rooms/single-room-1.jpg',
       gallery: [
@@ -243,7 +243,7 @@ export class DataService {
   readonly stats: Stat[] = [
     { value: 300, suffix: '+', label: 'Residents hosted' },
     { value: 120, suffix: '+', label: 'Premium beds' },
-    { value: 4.9, decimals: 1, suffix: ' ★', label: 'Average resident rating' },
+    { value: 4.4, decimals: 1, suffix: ' ★', label: 'Average resident rating' },
     { value: 24, suffix: '×7', label: 'Security & support' }
   ];
 
