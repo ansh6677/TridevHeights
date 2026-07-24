@@ -1,0 +1,94 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>Contact</span>
+    </nav>
+    <p class="page-hero__eyebrow" appReveal>Contact</p>
+    <h1 appReveal [revealDelay]="80">Talk to a human, not a chatbot</h1>
+    <p class="page-hero__sub" appReveal [revealDelay]="150">
+      Questions about rooms, food, deposits or your move date — we answer calls and messages
+      every day, and replies rarely take more than a few hours.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div class="contact-info">
+      <a class="contact-card" [href]="data.contact.phoneHref" appReveal>
+        <span class="contact-card__icon"><span class="material-symbols-rounded">call</span></span>
+        <div>
+          <h3>Call us</h3>
+          <p>{{ data.contact.phone }}</p>
+          <p>{{ data.contact.phone2 }}</p>
+        </div>
+      </a>
+      <a class="contact-card" [href]="data.contact.whatsapp" target="_blank" rel="noopener" appReveal [revealDelay]="80">
+        <span class="contact-card__icon"><span class="material-symbols-rounded">chat</span></span>
+        <div>
+          <h3>WhatsApp</h3>
+          <p>Fastest replies, photos included</p>
+        </div>
+      </a>
+      <a class="contact-card" href="mailto:{{ data.contact.email }}" appReveal [revealDelay]="160">
+        <span class="contact-card__icon"><span class="material-symbols-rounded">mail</span></span>
+        <div>
+          <h3>Email</h3>
+          <p>{{ data.contact.email }}</p>
+        </div>
+      </a>
+      <div class="contact-card contact-card--static" appReveal [revealDelay]="240">
+        <span class="contact-card__icon"><span class="material-symbols-rounded">schedule</span></span>
+        <div>
+          <h3>Visit hours</h3>
+          <p>{{ data.contact.hours }}</p>
+        </div>
+      </div>
+      <div class="contact-card contact-card--static" appReveal [revealDelay]="320">
+        <span class="contact-card__icon"><span class="material-symbols-rounded">location_on</span></span>
+        <div>
+          <h3>Find us</h3>
+          <p>{{ data.contact.address }}</p>
+        </div>
+      </div>
+
+      <a
+        class="insta-card"
+        [href]="data.contact.instagram"
+        target="_blank"
+        rel="noopener"
+        appReveal
+        [revealDelay]="400"
+      >
+        <img class="insta-card__qr" src="images/insta-qr.jpeg" alt="Instagram QR code — scan to follow" loading="lazy" />
+        <div>
+          <h3>Follow our life on Instagram</h3>
+          <p>{{ data.contact.instagramHandle }}</p>
+          <span class="insta-card__cta">Scan the code or tap to follow<span class="material-symbols-rounded">north_east</span></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="contact-form-panel" appReveal="right">
+      <h2>Send us a message</h2>
+      <p>We'll get back within a few working hours — usually sooner.</p>
+      <app-contact-form></app-contact-form>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight contact-map-section">
+  <div class="container">
+    <div class="contact-map" appReveal="scale">
+      <iframe
+        [src]="mapUrl"
+        title="Map showing Tridev Heights PG in Sector 20, Rabale, Navi Mumbai"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>

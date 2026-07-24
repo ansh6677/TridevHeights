@@ -1,0 +1,21 @@
+<div class="faq-list">
+  <div
+    class="faq"
+    *ngFor="let faq of faqs; let i = index"
+    [class.faq--open]="openIndex === i"
+    appReveal
+    [revealDelay]="i * 60"
+  >
+    <button
+      class="faq__question"
+      (click)="toggle(i)"
+      [attr.aria-expanded]="openIndex === i"
+    >
+      <span>{{ faq.q }}</span>
+      <span class="faq__icon material-symbols-rounded">add</span>
+    </button>
+    <div class="faq__answer" [class.faq__answer--open]="openIndex === i">
+      <p>{{ faq.a }}</p>
+    </div>
+  </div>
+</div>

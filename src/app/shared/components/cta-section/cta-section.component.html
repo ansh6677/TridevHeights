@@ -1,0 +1,17 @@
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta" appReveal="scale">
+      <span class="cta__blob cta__blob--1"></span>
+      <span class="cta__blob cta__blob--2"></span>
+      <p class="cta__eyebrow">{{ eyebrow }}</p>
+      <h2 class="cta__title">{{ title }}</h2>
+      <p class="cta__subtitle">{{ subtitle }}</p>
+      <div class="cta__actions">
+        <a [routerLink]="primaryLink" class="btn btn--gold btn--shine btn--lg">
+          <span class="material-symbols-rounded">event_available</span>{{ primaryLabel }}
+        </a>
+        <a [routerLink]="secondaryLink" class="btn btn--ghost-light btn--lg">{{ secondaryLabel }}</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,246 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.page-hero--room {
+  padding-bottom: 52px;
+}
+
+.rd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.rd-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .material-symbols-rounded {
+    font-size: 18px;
+    color: $gold-soft;
+  }
+}
+
+.rd-head__price {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: $gold-soft;
+
+  span {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.65);
+  }
+}
+
+.rd-gallery {
+  padding-top: 44px;
+}
+
+.rd-layout {
+  display: grid;
+  gap: 44px;
+
+  @include respond(lg) {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.rd-main {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+
+  h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+}
+
+.rd-desc {
+  color: $muted;
+  line-height: 1.8;
+
+  + .rd-desc {
+    margin-top: 14px;
+  }
+}
+
+.rd-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    padding: 13px 15px;
+    transition: transform 0.3s $ease, box-shadow 0.3s;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: $shadow-sm;
+    }
+  }
+}
+
+.rd-features__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: $navy-tint;
+  color: $navy;
+
+  .material-symbols-rounded {
+    font-size: 20px;
+  }
+}
+
+.rd-perks {
+  display: grid;
+  gap: 12px;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    color: $ink-soft;
+
+    .material-symbols-rounded {
+      color: $navy;
+      font-size: 20px;
+    }
+  }
+}
+
+.rd-note {
+  display: flex;
+  gap: 14px;
+  background: $gold-tint;
+  border: 1px solid rgba(229, 170, 78, 0.4);
+  border-radius: $radius;
+  padding: 20px 22px;
+  font-size: 14.5px;
+  color: #6e4f1c;
+
+  .material-symbols-rounded {
+    color: #b07f2e;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+}
+
+// ---- Sticky booking card ----
+.rd-aside {
+  @include respond(lg) {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+
+.rd-book {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rd-book__price {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 30px;
+  color: $navy-dark;
+
+  span {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: $muted;
+  }
+}
+
+.rd-book__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0;
+  border-block: 1px dashed $line;
+  font-size: 14px;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    color: $muted;
+  }
+
+  strong {
+    color: $ink;
+  }
+}
+
+.rd-book__zero {
+  color: $navy !important;
+}
+
+.rd-book__cta {
+  width: 100%;
+}
+
+.rd-book__fine {
+  font-size: 12.5px;
+  color: $muted;
+  text-align: center;
+}
+
+.rd-related {
+  display: grid;
+  gap: 26px;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.rd-book__ac-ic {
+  font-size: 16px;
+  color: $gold;
+  vertical-align: -3px;
+  margin-right: 5px;
+}

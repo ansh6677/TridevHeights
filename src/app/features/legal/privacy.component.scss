@@ -1,0 +1,50 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.legal {
+  &__body {
+    max-width: 760px;
+
+    h2 {
+      font-size: 1.25rem;
+      margin: 40px 0 14px;
+    }
+
+    p {
+      color: $muted;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      color: $muted;
+      line-height: 1.8;
+
+      li {
+        margin-bottom: 10px;
+
+        strong {
+          color: $ink;
+        }
+      }
+    }
+
+    a {
+      color: $navy;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__intro {
+    font-size: 1.06rem;
+    color: $ink !important;
+    padding: 22px 26px;
+    background: rgba($navy, 0.06);
+    border-left: 3px solid $navy;
+    border-radius: 0 $radius $radius 0;
+  }
+}

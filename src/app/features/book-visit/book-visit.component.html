@@ -1,0 +1,165 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>Book a visit</span>
+    </nav>
+    <p class="page-hero__eyebrow">Free guided tour</p>
+    <h1>See it before you <span>sign anything</span></h1>
+    <p class="page-hero__sub">
+      Photos are nice, but nothing beats walking the halls. Book a free tour, meet the people who
+      already live here, and decide at your own pace.
+    </p>
+  </div>
+</section>
+
+<section class="section visit">
+  <div class="container visit__layout">
+    <!-- Left: how it works -->
+    <div class="visit__info" appReveal="left">
+      <h2 class="visit__info-title">How a visit works</h2>
+
+      <ol class="visit__steps">
+      <li class="visit__step" *ngFor="let step of steps; let i = index">
+          <div class="visit__step-icon">
+            <span class="material-symbols-rounded">{{ step.icon }}</span>
+            <span class="visit__step-num">{{ i + 1 }}</span>
+          </div>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="visit__perks">
+        <div class="visit__perk" *ngFor="let perk of perks">
+          <span class="material-symbols-rounded">{{ perk.icon }}</span>
+          {{ perk.label }}
+        </div>
+      </div>
+
+      <div class="visit__help">
+        <p>Prefer to talk first?</p>
+        <div class="visit__help-actions">
+          <a class="btn btn--ghost btn--sm" [href]="contact.phoneHref">
+            <span class="material-symbols-rounded">call</span> {{ contact.phone }}
+          </a>
+          <a class="btn btn--ghost btn--sm" [href]="contact.whatsapp" target="_blank" rel="noopener">
+            <span class="material-symbols-rounded">chat</span> WhatsApp us
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: form / success -->
+    <div class="visit__panel" appReveal="right">
+      <form class="visit__form" *ngIf="!submitted" [formGroup]="form" (ngSubmit)="submit()">
+        <h2>Book your slot</h2>
+        <p class="visit__form-sub">Takes under a minute. We confirm on WhatsApp.</p>
+
+        <div class="field">
+          <label for="bv-name">Full name *</label>
+          <input id="bv-name" type="text" formControlName="name" placeholder="e.g. Rohan Sharma" />
+          <span class="field__error" *ngIf="invalid('name')">Please enter your name.</span>
+        </div>
+
+        <div class="visit__row">
+          <div class="field">
+            <label for="bv-phone">Phone / WhatsApp *</label>
+            <input id="bv-phone" type="tel" formControlName="phone" placeholder="+91 98XXXXXX00" />
+            <span class="field__error" *ngIf="invalid('phone')">Enter a valid phone number.</span>
+          </div>
+          <div class="field">
+            <label for="bv-email">Email (optional)</label>
+            <input id="bv-email" type="email" formControlName="email" placeholder="you@example.com" />
+            <span class="field__error" *ngIf="invalid('email')">That email doesn't look right.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bv-room">Interested in *</label>
+          <select id="bv-room" formControlName="roomType">
+            <option value="" disabled>Select a room type</option>
+            <option *ngFor="let room of rooms" [value]="room.slug">
+              {{ room.typeLabel }} — from ₹{{ room.price.toLocaleString('en-IN') }}/mo
+            </option>
+          </select>
+          <span class="field__error" *ngIf="invalid('roomType')">Pick a room type to tour.</span>
+        </div>
+
+        <div class="field">
+          <label for="bv-date">Preferred date *</label>
+          <input
+            id="bv-date"
+            type="date"
+            formControlName="date"
+            [min]="today"
+            [max]="maxDate"
+          />
+          <span class="field__error" *ngIf="invalid('date')">
+            <ng-container *ngIf="form.controls.date.hasError('pastDate')">
+              That date has already passed — please pick today or a later date.
+            </ng-container>
+            <ng-container *ngIf="!form.controls.date.hasError('pastDate')">
+              Choose a date for your visit.
+            </ng-container>
+          </span>
+        </div>
+
+        <div class="field">
+          <label>Preferred time *</label>
+          <div class="visit__slots">
+            <button
+              type="button"
+              class="chip"
+              *ngFor="let slot of slots"
+              [class.active]="form.value.slot === slot"
+              (click)="pickSlot(slot)"
+            >
+              {{ slot }}
+            </button>
+          </div>
+          <span class="field__error" *ngIf="invalid('slot')">Pick a time slot.</span>
+        </div>
+
+        <div class="field">
+          <label for="bv-notes">Anything we should know?</label>
+          <textarea
+            id="bv-notes"
+            rows="3"
+            formControlName="notes"
+            placeholder="Move-in timeline, budget, questions…"
+          ></textarea>
+        </div>
+
+        <button class="btn btn--primary btn--lg visit__submit" type="submit" [disabled]="submitting">
+          <ng-container *ngIf="!submitting">
+            Confirm my visit <span class="material-symbols-rounded">arrow_forward</span>
+          </ng-container>
+          <ng-container *ngIf="submitting">Booking…</ng-container>
+        </button>
+        <p class="visit__fine">Free & zero obligation. We never share your details.</p>
+      </form>
+
+      <div class="visit__success" *ngIf="submitted">
+        <div class="visit__success-icon">
+          <span class="material-symbols-rounded">event_available</span>
+        </div>
+        <h2>You're on the list, {{ summary.name.split(' ')[0] }}!</h2>
+        <p>
+          We've pencilled you in for the <strong>{{ summary.room }}</strong> tour on
+          <strong>{{ summary.date }}</strong> at <strong>{{ summary.slot }}</strong>. Expect a
+          WhatsApp confirmation from our team within the hour.
+        </p>
+        <div class="visit__success-actions">
+          <a class="btn btn--primary" routerLink="/rooms">Browse rooms meanwhile</a>
+          <button class="btn btn--ghost" type="button" (click)="bookAnother()">
+            Book another slot
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

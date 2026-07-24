@@ -1,0 +1,107 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>Privacy policy</span>
+    </nav>
+    <p class="page-hero__eyebrow">Legal</p>
+    <h1>Privacy <span>policy</span></h1>
+    <p class="page-hero__sub">Last updated: {{ lastUpdated }}</p>
+  </div>
+</section>
+
+<section class="section legal">
+  <div class="container legal__body">
+    <p class="legal__intro">
+      At Tridev Heights, your trust matters as much as your comfort. This policy explains what
+      information we collect when you use our website or services, why we collect it, and the
+      choices you have. We've kept the legalese to a minimum — if anything is unclear, just ask.
+    </p>
+
+    <h2>1. Information we collect</h2>
+    <p>We collect information in three ways:</p>
+    <ul>
+      <li>
+        <strong>Information you give us.</strong> When you book a visit, submit an enquiry or
+        subscribe to updates, we collect details such as your name, phone number, email address,
+        preferred room type and any notes you choose to share.
+      </li>
+      <li>
+        <strong>Information collected automatically.</strong> Like most websites, we receive basic
+        technical data such as your device type, browser, approximate location (city level) and the
+        pages you view. This helps us understand how the site is used and keep it working well.
+      </li>
+      <li>
+        <strong>Information from residents.</strong> If you become a resident, we additionally
+        collect KYC documents (such as government ID) as required by local regulations and our
+        rental agreement.
+      </li>
+    </ul>
+
+    <h2>2. How we use your information</h2>
+    <p>We use your information only to:</p>
+    <ul>
+      <li>Schedule and confirm property visits, and follow up on your enquiries.</li>
+      <li>Process bookings, payments, deposits and refunds.</li>
+      <li>Provide day-to-day services during your stay — housekeeping, maintenance, caretaker support.</li>
+      <li>Send service updates and, if you opt in, occasional offers (you can opt out anytime).</li>
+      <li>Improve our website, rooms and services based on aggregate usage patterns.</li>
+      <li>Comply with legal obligations, including tenant verification requirements.</li>
+    </ul>
+
+    <h2>3. What we never do</h2>
+    <ul>
+      <li>We never sell your personal data to anyone. Full stop.</li>
+      <li>We never share your contact details with brokers or third-party marketers.</li>
+      <li>We never send spam — every promotional message includes a working opt-out.</li>
+    </ul>
+
+    <h2>4. Sharing with third parties</h2>
+    <p>
+      We share data only with trusted service providers who help us operate — for example, our
+      payment gateway for rent collection, our messaging provider for WhatsApp confirmations, and
+      analytics tools that help us improve the website. Each partner is bound to use your data only
+      for the service they provide to us. We may also disclose information when required by law or
+      to protect the safety of our residents.
+    </p>
+
+    <h2>5. Cookies</h2>
+    <p>
+      Our website uses a small number of cookies for essential functionality and anonymous
+      analytics. We do not use cookies for cross-site advertising. You can disable cookies in your
+      browser settings; the site will still work, though a few conveniences may not.
+    </p>
+
+    <h2>6. Data retention & security</h2>
+    <p>
+      Enquiry details are retained for up to 12 months, after which they are deleted. Resident
+      records are retained for the duration of your stay plus the period required by applicable
+      law. All data is stored on access-controlled systems, and KYC documents are encrypted at
+      rest.
+    </p>
+
+    <h2>7. Your rights</h2>
+    <p>
+      You may request a copy of the personal data we hold about you, ask us to correct it, or ask
+      us to delete it (subject to legal retention requirements). To exercise any of these rights,
+      email us at <a [href]="'mailto:' + contact.email">{{ contact.email }}</a> — we respond within
+      7 working days.
+    </p>
+
+    <h2>8. Changes to this policy</h2>
+    <p>
+      If we make material changes to this policy, we'll update the date at the top of this page and
+      notify current residents directly. Continued use of the website after changes means you
+      accept the updated policy.
+    </p>
+
+    <h2>9. Contact us</h2>
+    <p>
+      Questions about privacy? Reach us at
+      <a [href]="'mailto:' + contact.email">{{ contact.email }}</a> or call
+      <a [href]="contact.phoneHref">{{ contact.phone }}</a>. You can also write to us at
+      {{ contact.address }}.
+    </p>
+  </div>
+</section>

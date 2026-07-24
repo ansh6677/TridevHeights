@@ -1,0 +1,236 @@
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero__bg">
+    <img
+      *ngFor="let slide of data.heroSlides; let i = index"
+      [src]="slide"
+      [class.active]="i === activeSlide"
+      alt=""
+      [attr.fetchpriority]="i === 0 ? 'high' : null"
+      [attr.loading]="i === 0 ? null : 'lazy'"
+    />
+  </div>
+  <div class="hero__dots" aria-hidden="true">
+    <span
+      *ngFor="let slide of data.heroSlides; let i = index"
+      [class.active]="i === activeSlide"
+      (click)="activeSlide = i"
+    ></span>
+  </div>
+
+  <div class="container hero__content">
+    <p class="hero__eyebrow" appReveal>Premium co-living · Rabale, Navi Mumbai</p>
+    <h1 class="hero__title" appReveal [revealDelay]="80">
+      Not just a PG.<br />
+      <span>A place that feels like home.</span>
+    </h1>
+    <p class="hero__sub" appReveal [revealDelay]="160">
+      Fully-managed designer rooms with AC, Wi-Fi, geyser and daily cleaning, plus a community of 300+
+      young professionals — minus the brokers, minus the hassle.
+    </p>
+
+    <div class="hero__actions" appReveal [revealDelay]="220">
+      <a routerLink="/book-visit" class="btn btn--gold btn--shine btn--lg">
+        <span class="material-symbols-rounded">event_available</span>Book a free visit
+      </a>
+      <a routerLink="/rooms" class="btn btn--ghost-light btn--lg">Explore rooms</a>
+    </div>
+
+    <!-- Search bar -->
+    <div class="hero__search" appReveal [revealDelay]="300">
+      <div class="hero__search-field">
+        <label for="hs-type">Room type</label>
+        <select id="hs-type" [(ngModel)]="searchType">
+          <option *ngFor="let t of roomTypes" [value]="t.value">{{ t.label }}</option>
+        </select>
+      </div>
+      <div class="hero__search-field">
+        <label for="hs-date">Move-in</label>
+        <input id="hs-date" type="date" [(ngModel)]="moveIn" [min]="today" [max]="maxDate" />
+      </div>
+      <div class="hero__search-field">
+        <label for="hs-budget">Budget</label>
+        <select id="hs-budget" [(ngModel)]="budget">
+          <option *ngFor="let b of budgets" [value]="b.value">{{ b.label }}</option>
+        </select>
+      </div>
+      <button class="btn btn--primary hero__search-btn" (click)="searchRooms()">
+        <span class="material-symbols-rounded">search</span>Find my room
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating glass accents -->
+  <div class="hero__float hero__float--rating floaty" aria-hidden="true">
+    <span class="material-symbols-rounded filled">star</span>
+    <div><strong>4.9 / 5</strong><small>Loved by residents</small></div>
+  </div>
+  <div class="hero__float hero__float--people floaty--slow floaty" aria-hidden="true">
+    <div class="hero__avatars">
+      <span>AI</span>
+      <span>RD</span>
+      <span>SM</span>
+    </div>
+    <div><strong>300+</strong><small>Residents hosted</small></div>
+  </div>
+
+  <a href="#featured-rooms" class="hero__scroll" aria-label="Scroll to explore">
+    <span class="material-symbols-rounded">south</span>
+  </a>
+</section>
+
+<!-- ================= GOLDEN MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <div class="marquee__group" *ngFor="let g of [0, 1]">
+      <span class="marquee__item" *ngFor="let item of data.marquee">
+        <span class="marquee__star">✦</span>{{ item }}
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FEATURED ROOMS ================= -->
+<section class="section" id="featured-rooms">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Rooms & suites"
+      title="Pick the room that fits your life"
+      subtitle="Four thoughtfully designed tiers — from friendly triple sharing to a studio loft of your own. Every one air-conditioned, every one move-in ready."
+    ></app-section-heading>
+
+    <div class="rooms-grid">
+      <div *ngFor="let room of featuredRooms; let i = index" appReveal [revealDelay]="i * 110">
+        <app-room-card [room]="room"></app-room-card>
+      </div>
+    </div>
+
+    <div class="section-more" appReveal>
+      <a routerLink="/rooms" class="btn btn--ghost">
+        View all rooms <span class="material-symbols-rounded">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AMENITIES ================= -->
+<section class="section section--tint">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Everything handled"
+      title="Amenities that make weekdays easy"
+      subtitle="Rent covers the lot — AC, Wi-Fi, geyser, washing machine access and daily cleaning. No surprise line items."
+    ></app-section-heading>
+
+    <div class="amenities-grid">
+      <div *ngFor="let amenity of data.amenities.slice(0, 8); let i = index" appReveal [revealDelay]="(i % 4) * 90">
+        <app-amenity-card [amenity]="amenity"></app-amenity-card>
+      </div>
+    </div>
+
+    <div class="section-more" appReveal>
+      <a routerLink="/amenities" class="btn btn--ghost">
+        See all 10 amenities <span class="material-symbols-rounded">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ================= ANIMATED STATS ================= -->
+<section class="section--dark stats">
+  <div class="container">
+    <div class="stats__grid">
+      <div class="stat" *ngFor="let stat of data.stats; let i = index" appReveal [revealDelay]="i * 110">
+        <p class="stat__value">
+          <span
+            [appCountUp]="stat.value"
+            [countDecimals]="stat.decimals || 0"
+            [countPrefix]="stat.prefix || ''"
+            [countSuffix]="stat.suffix || ''"
+          >0</span>
+        </p>
+        <p class="stat__label">{{ stat.label }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section">
+  <div class="container">
+    <div class="testimonials__head">
+      <app-section-heading
+        align="left"
+        eyebrow="Resident stories"
+        title="People stay for years. Here's why."
+      ></app-section-heading>
+      <div class="testimonials__nav" appReveal>
+        <button class="tnav" (click)="scrollTestimonials(-1)" aria-label="Previous testimonials">
+          <span class="material-symbols-rounded">arrow_back</span>
+        </button>
+        <button class="tnav" (click)="scrollTestimonials(1)" aria-label="Next testimonials">
+          <span class="material-symbols-rounded">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="testimonials__track" #testimonialTrack (mouseenter)="stopTestimonialAutoplay()" (mouseleave)="startTestimonialAutoplay()">
+      <div class="testimonials__slide" *ngFor="let t of data.testimonials; let i = index">
+        <app-testimonial-card [testimonial]="t"></app-testimonial-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEARBY ================= -->
+<section class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Location"
+      title="Five minutes from everything that matters"
+      subtitle="Rabale, Navi Mumbai 400701 — five minutes from the station, minutes from Airoli and Ghansoli's corporate hubs."
+    ></app-section-heading>
+
+    <div class="nearby-grid">
+      <div class="nearby" *ngFor="let place of data.nearby; let i = index" appReveal [revealDelay]="(i % 3) * 100">
+        <span class="nearby__icon"><span class="material-symbols-rounded">{{ place.icon }}</span></span>
+        <div class="nearby__body">
+          <h3>{{ place.name }}</h3>
+          <p>{{ place.tag }}</p>
+        </div>
+        <span class="nearby__time">{{ place.time }}</span>
+      </div>
+    </div>
+
+    <p class="nearby-address" appReveal>
+      <span class="material-symbols-rounded">location_on</span>
+      {{ data.contact.address }}
+      <a routerLink="/contact">Get directions</a>
+    </p>
+  </div>
+</section>
+
+<!-- ================= FAQ PREVIEW ================= -->
+<section class="section section--tint">
+  <div class="container faq-preview">
+    <div class="faq-preview__intro">
+      <app-section-heading
+        align="left"
+        eyebrow="Good to know"
+        title="Questions everyone asks first"
+        subtitle="Deposits, notice periods, food, curfews (spoiler: there aren't any) — the honest answers, upfront."
+      ></app-section-heading>
+      <a routerLink="/faq" class="btn btn--ghost" appReveal>
+        Read all FAQs <span class="material-symbols-rounded">arrow_forward</span>
+      </a>
+    </div>
+    <div class="faq-preview__list">
+      <app-faq-accordion [faqs]="faqPreview" [openFirst]="true"></app-faq-accordion>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<app-cta-section></app-cta-section>

@@ -1,0 +1,61 @@
+// =============================================================
+//  Tridev Heights PG · Design tokens
+// =============================================================
+
+// ---- Typography ----
+$font-heading: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+$font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+// ---- Palette · "Royal Navy & Gold" (from the Tridev Heights logo) ----
+$ink: #0d1321;            // deep charcoal-navy
+$ink-2: #101a2c;
+$ink-soft: #1a2436;
+$muted: #5b6472;
+$muted-light: rgba(255, 255, 255, 0.62);
+
+$bg: #faf8f3;             // clean warm white (matches the card)
+$surface: #ffffff;
+$line: rgba(13, 19, 33, 0.09);
+$line-dark: rgba(255, 255, 255, 0.12);
+
+$navy: #1e3a5f;           // primary brand (logo navy)
+$navy-dark: #16293f;
+$navy-bright: #2f5788;
+$navy-tint: #e8edf5;
+$gold: #e8a63d;           // royal amber (logo + business card)
+$gold-soft: #fcc768;
+$gold-tint: #fdf3de;
+
+// ---- Gradients ----
+$grad-primary: linear-gradient(120deg, #1e3a5f 0%, #2f5788 100%);
+$grad-gold: linear-gradient(120deg, #d18f24 0%, #f2ac43 55%, #fecb70 100%);
+$grad-dark:
+  radial-gradient(720px 420px at 85% -10%, rgba(232, 166, 61, 0.22), transparent 62%),
+  radial-gradient(560px 360px at -5% 108%, rgba(47, 87, 136, 0.30), transparent 60%),
+  #0c111e;
+$grad-text: linear-gradient(100deg, #fedf9a 0%, #fcc768 45%, #e8a63d 100%);
+
+// ---- Shape & elevation ----
+$radius-sm: 12px;
+$radius: 20px;
+$radius-lg: 28px;
+$radius-xl: 36px;
+
+$shadow-sm: 0 4px 16px rgba(13, 19, 33, 0.06);
+$shadow-md: 0 14px 34px rgba(13, 19, 33, 0.1);
+$shadow-lg: 0 26px 60px rgba(13, 19, 33, 0.16);
+$shadow-brand: 0 14px 30px rgba(201, 150, 46, 0.35);
+
+// ---- Motion ----
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$speed: 0.35s;
+
+// ---- Layout ----
+$container: 1200px;
+$header-h: 84px;
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1200px
+);

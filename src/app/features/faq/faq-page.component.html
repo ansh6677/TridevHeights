@@ -1,0 +1,51 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>FAQs</span>
+    </nav>
+    <p class="page-hero__eyebrow">Help centre</p>
+    <h1>Questions? <span>Good ones, usually.</span></h1>
+    <p class="page-hero__sub">
+      Everything people ask before (and after) moving in — collected in one honest place. Still
+      stuck? We're one WhatsApp away.
+    </p>
+  </div>
+</section>
+
+<section class="section faqs">
+  <div class="container">
+    <div class="faqs__group" *ngFor="let group of groups; let i = index" appReveal>
+      <div class="faqs__head">
+        <div class="faqs__icon">
+          <span class="material-symbols-rounded">{{ group.icon }}</span>
+        </div>
+        <div>
+          <h2>{{ group.category }}</h2>
+          <p>{{ group.blurb }}</p>
+        </div>
+      </div>
+      <app-faq-accordion [faqs]="group.faqs" [openFirst]="i === 0"></app-faq-accordion>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint faqs-cta">
+  <div class="container faqs-cta__inner" appReveal>
+    <div class="faqs-cta__icon">
+      <span class="material-symbols-rounded">forum</span>
+    </div>
+    <h2>Didn't find your answer?</h2>
+    <p>
+      Real humans (not bots) reply within the hour, every day between 8 AM and 10 PM. Ask us
+      anything — even the awkward stuff.
+    </p>
+    <div class="faqs-cta__actions">
+      <a class="btn btn--primary" routerLink="/contact">
+        Contact us <span class="material-symbols-rounded">arrow_forward</span>
+      </a>
+      <a class="btn btn--ghost" routerLink="/book-visit">Book a free visit</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.rooms-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 42px;
+
+  &__budget {
+    border-color: $gold;
+    color: #b07f2e;
+
+    .material-symbols-rounded {
+      font-size: 16px;
+    }
+  }
+}
+
+.rooms-grid {
+  display: grid;
+  gap: 26px;
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.rooms-empty {
+  text-align: center;
+  padding: 60px 20px;
+  border: 1.5px dashed $line;
+  border-radius: $radius-lg;
+  background: $surface;
+
+  .material-symbols-rounded {
+    font-size: 46px;
+    color: $navy;
+  }
+
+  h2 {
+    margin: 14px 0 8px;
+    font-size: 22px;
+  }
+
+  p {
+    color: $muted;
+    max-width: 420px;
+    margin: 0 auto 24px;
+  }
+}

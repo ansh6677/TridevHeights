@@ -1,0 +1,262 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-h);
+  padding-top: max(10px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  color: #fff;
+  transition: background 0.4s $ease, box-shadow 0.4s $ease, color 0.4s;
+
+  &--solid {
+    @include glass(20px, rgba(255, 255, 255, 0.86));
+    border: none;
+    border-bottom: 1px solid $line;
+    color: $ink;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 130;
+
+  &__mark {
+    width: 44px;
+    height: 44px;
+    filter: drop-shadow(0 6px 14px rgba(10, 92, 80, 0.35));
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  &__name {
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+
+    em {
+      font-style: normal;
+      color: $gold-soft;
+      transition: color 0.4s;
+    }
+  }
+
+  &__tag {
+    margin-top: 3px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+}
+
+.site-header--solid .brand__name em,
+.site-header--menu .brand__name em {
+  color: $navy;
+}
+
+// ---- Desktop nav ----
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 6px;
+
+  @include respond(lg) {
+    display: flex;
+  }
+
+  &__link {
+    position: relative;
+    padding: 9px 15px;
+    font-size: 14.5px;
+    font-weight: 500;
+    border-radius: 999px;
+    opacity: 0.85;
+    transition: opacity 0.25s, background 0.25s, color 0.25s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: $grad-gold;
+      transform: translateX(-50%);
+      transition: width 0.3s $ease;
+    }
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &.active {
+      opacity: 1;
+
+      &::after {
+        width: 22px;
+      }
+    }
+  }
+
+  &__cta {
+    display: none;
+  }
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 130;
+}
+
+.site-header__cta {
+  display: none;
+  animation: cta-glow 2.6s ease-in-out infinite;
+
+  @include respond(sm) {
+    display: inline-flex;
+  }
+}
+
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(201, 150, 46, 0.3); }
+  50% { box-shadow: 0 8px 30px rgba(201, 150, 46, 0.65), 0 0 0 5px rgba(212, 164, 55, 0.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__cta { animation: none; }
+}
+
+// ---- Burger ----
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  border-radius: 12px;
+  transition: background 0.3s;
+
+  @include respond(lg) {
+    display: none;
+  }
+
+  span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.35s $ease, opacity 0.25s;
+  }
+
+  &--active {
+    span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+// ---- Mobile full-screen menu ----
+@include respond-max(lg) {
+  .site-header--menu {
+    color: #fff;
+  }
+
+  // CRITICAL: `backdrop-filter` (from the .site-header--solid glass effect) creates a
+  // containing block for any `position: fixed` descendant. That means once the user
+  // scrolls down and the header turns solid, the fixed full-screen menu below would be
+  // clipped to the 84px-tall header instead of covering the viewport — the menu links
+  // bleed over the page content. Stripping the glass while the menu is open keeps the
+  // overlay truly full-screen. The header is invisible behind the menu anyway.
+  .site-header--menu.site-header--solid {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: 110px 34px calc(48px + env(safe-area-inset-bottom));
+    background: $grad-dark;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4%);
+    transition: opacity 0.45s $ease, transform 0.45s $ease, visibility 0.45s;
+
+    &--open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    &__link {
+      font-family: $font-heading;
+      font-size: clamp(26px, 6vw, 34px);
+      font-weight: 600;
+      padding: 6px 0;
+      opacity: 0.92;
+      color: #fff;
+
+      &::after {
+        bottom: 6px;
+        left: 0;
+        transform: none;
+      }
+
+      &.active::after {
+        width: 34px;
+      }
+    }
+
+    &__cta {
+      display: inline-flex;
+      margin-top: 26px;
+    }
+  }
+}

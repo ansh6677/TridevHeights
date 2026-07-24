@@ -1,0 +1,142 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>Pricing</span>
+    </nav>
+    <p class="page-hero__eyebrow" appReveal>Pricing</p>
+    <h1 appReveal [revealDelay]="80">One number. Everything included.</h1>
+    <p class="page-hero__sub" appReveal [revealDelay]="150">
+      Your rent covers AC, Wi-Fi, geyser, washing machine access and daily cleaning — no surprise line items.
+      No brokerage, no "maintenance charges", no surprises on the 1st.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="ac-toggle" appReveal>
+      <button class="ac-toggle__opt" [class.active]="!withAc" (click)="withAc = false" type="button">
+        Non-AC rooms
+      </button>
+      <button class="ac-toggle__opt" [class.active]="withAc" (click)="withAc = true" type="button">
+        <span class="material-symbols-rounded">ac_unit</span>AC rooms
+      </button>
+    </div>
+
+    <div class="plans">
+      <article
+        class="plan"
+        *ngFor="let room of rooms; let i = index"
+        [class.plan--popular]="room.popular"
+        appReveal
+        [revealDelay]="i * 100"
+      >
+        <span class="badge badge--gold plan__flag" *ngIf="room.popular">Most loved</span>
+        <p class="plan__type">{{ room.typeLabel }}</p>
+        <h2 class="plan__name">{{ room.name }}</h2>
+        <p class="plan__price">
+          ₹{{ (withAc && room.priceAc ? room.priceAc : room.price) | number : '1.0-0' }}<span>/month per bed</span>
+        </p>
+        <p class="plan__variant">
+          <span class="material-symbols-rounded">{{ withAc ? 'ac_unit' : 'air' }}</span>
+          {{ withAc ? 'Air-conditioned room' : 'Well-ventilated non-AC room' }}
+        </p>
+        <p class="plan__deposit">Deposit ₹{{ room.deposit | number : '1.0-0' }} · fully refundable</p>
+
+        <ul class="plan__list">
+          <li *ngFor="let perk of room.perks">
+            <span class="material-symbols-rounded filled">check_circle</span>{{ perk }}
+          </li>
+          <li>
+            <span class="material-symbols-rounded filled">check_circle</span>{{ room.size }} · {{ room.occupancyLabel }}
+          </li>
+        </ul>
+
+        <div class="plan__actions">
+          <a [routerLink]="['/rooms', room.slug]" class="btn btn--ghost btn--sm">View room</a>
+          <a routerLink="/book-visit" class="btn btn--primary btn--sm">Book visit</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Always included"
+      title="Every plan ships with the full house"
+      subtitle="Whichever tier you pick, the essentials are identical — same amenities, same caretaker, same people."
+    ></app-section-heading>
+
+    <ul class="inclusions">
+      <li *ngFor="let item of inclusions; let i = index" appReveal [revealDelay]="(i % 4) * 80">
+        <span class="inclusions__icon"><span class="material-symbols-rounded">{{ item.icon }}</span></span>
+        {{ item.label }}
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section--dark section money">
+  <div class="container">
+    <app-section-heading
+      [light]="true"
+      eyebrow="Money, handled honestly"
+      title="What we will never charge you for"
+    ></app-section-heading>
+    <div class="money__grid">
+      <div class="money__card" appReveal>
+        <span class="material-symbols-rounded">handshake</span>
+        <h3>₹0 brokerage</h3>
+        <p>You deal with us directly. No agents, no month-of-rent "fees" for opening a door.</p>
+      </div>
+      <div class="money__card" appReveal [revealDelay]="100">
+        <span class="material-symbols-rounded">lock_open</span>
+        <h3>No lock-in</h3>
+        <p>Stay a month or stay three years. A simple 30-day notice is all we ask when you leave.</p>
+      </div>
+      <div class="money__card" appReveal [revealDelay]="200">
+        <span class="material-symbols-rounded">receipt_long</span>
+        <h3>No hidden lines</h3>
+        <p>Electricity, water, Wi-Fi and maintenance are in the rent. Your invoice has one line item.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container pricing-extras">
+    <div>
+      <app-section-heading
+        align="left"
+        eyebrow="Optional add-ons"
+        title="A few extras, if you want them"
+      ></app-section-heading>
+      <ul class="addons">
+        <li class="addons__item" *ngFor="let addOn of addOns; let i = index" appReveal [revealDelay]="i * 90">
+          <span class="addons__icon"><span class="material-symbols-rounded">{{ addOn.icon }}</span></span>
+          <div>
+            <h3>{{ addOn.name }} <em>{{ addOn.price }}</em></h3>
+            <p>{{ addOn.note }}</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <app-section-heading
+        align="left"
+        eyebrow="Payments FAQ"
+        title="Deposits, tokens & notice"
+      ></app-section-heading>
+      <app-faq-accordion [faqs]="paymentFaqs" [openFirst]="true"></app-faq-accordion>
+    </div>
+  </div>
+</section>
+
+<app-cta-section
+  title="Lock your bed with a ₹2,000 token"
+  subtitle="Fully adjusted against your first month's rent. Visit first — we'd rather you fall for the place in person."
+></app-cta-section>

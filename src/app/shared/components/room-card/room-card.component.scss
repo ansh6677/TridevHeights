@@ -1,0 +1,154 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  background: $surface;
+  border-radius: $radius-lg;
+  border: 1px solid $line;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  @include hover-lift(-8px);
+  height: 100%;
+}
+
+.room-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  @include zoom-media;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(13, 19, 33, 0.45));
+    pointer-events: none;
+  }
+}
+
+.room-card__popular {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+
+  .material-symbols-rounded {
+    font-size: 14px;
+  }
+}
+
+.room-card__type {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  z-index: 2;
+}
+
+.room-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 24px;
+  gap: 12px;
+}
+
+.room-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+
+  h3 {
+    font-size: 19px;
+  }
+}
+
+.room-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $ink;
+  white-space: nowrap;
+
+  .material-symbols-rounded {
+    font-size: 17px;
+    color: $gold;
+  }
+
+  em {
+    font-style: normal;
+    font-weight: 400;
+    color: $muted;
+    font-size: 12.5px;
+  }
+}
+
+.room-card__tagline {
+  color: $muted;
+  font-size: 14.5px;
+  @include line-clamp(2);
+}
+
+.room-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: $muted;
+  padding-block: 4px;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .material-symbols-rounded {
+    font-size: 17px;
+    color: $navy;
+  }
+}
+
+.room-card__foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed $line;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.room-card__price {
+  font-family: $font-heading;
+  font-size: 21px;
+  font-weight: 600;
+  color: $navy-dark;
+
+  span {
+    font-size: 13px;
+    font-weight: 500;
+    color: $muted;
+  }
+
+  .room-card__ac {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+    font-family: $font-body;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    color: $navy;
+
+    .material-symbols-rounded {
+      font-size: 15px;
+      color: $gold;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<div class="ggrid">
+  <button
+    class="ggrid__item"
+    *ngFor="let img of images; let i = index"
+    [class.ggrid__item--wide]="img.span === 'wide'"
+    [class.ggrid__item--tall]="img.span === 'tall'"
+    (click)="open(i)"
+    [attr.aria-label]="'View photo: ' + img.alt"
+    appReveal="scale"
+    [revealDelay]="(i % 4) * 80"
+  >
+    <img [src]="img.src" [alt]="img.alt" loading="lazy" />
+    <span class="ggrid__overlay">
+      <span class="material-symbols-rounded">zoom_out_map</span>
+      <span class="ggrid__caption">{{ img.alt }}</span>
+      <span class="ggrid__tag">{{ img.category }}</span>
+    </span>
+  </button>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" *ngIf="activeImage as img" (click)="close()" role="dialog" aria-modal="true">
+  <button class="lightbox__close" (click)="close(); $event.stopPropagation()" aria-label="Close photo viewer">
+    <span class="material-symbols-rounded">close</span>
+  </button>
+  <button class="lightbox__nav lightbox__nav--prev" (click)="step(-1); $event.stopPropagation()" aria-label="Previous photo">
+    <span class="material-symbols-rounded">arrow_back</span>
+  </button>
+  <figure (click)="$event.stopPropagation()">
+    <img [src]="img.src" [alt]="img.alt" />
+    <figcaption>
+      <strong>{{ img.alt }}</strong>
+      <span>{{ img.category }}</span>
+    </figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" (click)="step(1); $event.stopPropagation()" aria-label="Next photo">
+    <span class="material-symbols-rounded">arrow_forward</span>
+  </button>
+</div>

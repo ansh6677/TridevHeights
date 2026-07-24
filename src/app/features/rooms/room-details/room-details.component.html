@@ -1,0 +1,117 @@
+<ng-container *ngIf="room as r">
+  <section class="page-hero page-hero--room">
+    <div class="container">
+      <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span class="material-symbols-rounded">chevron_right</span>
+        <a routerLink="/rooms">Rooms</a>
+        <span class="material-symbols-rounded">chevron_right</span>
+        <span>{{ r.name }}</span>
+      </nav>
+
+      <div class="rd-head">
+        <div>
+          <p class="page-hero__eyebrow" appReveal>{{ r.typeLabel }}</p>
+          <h1 appReveal [revealDelay]="70">{{ r.name }}</h1>
+          <ul class="rd-head__meta" appReveal [revealDelay]="140">
+            <li><span class="material-symbols-rounded filled">star</span>{{ r.rating }} ({{ r.reviews }} reviews)</li>
+            <li><span class="material-symbols-rounded">group</span>{{ r.occupancyLabel }}</li>
+            <li><span class="material-symbols-rounded">straighten</span>{{ r.size }}</li>
+            <li>
+              <span class="material-symbols-rounded">event_available</span>{{ r.availability }}
+            </li>
+          </ul>
+        </div>
+        <p class="rd-head__price" appReveal="right">
+          ₹{{ r.price | number : '1.0-0' }}<span>/month</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight rd-gallery">
+    <div class="container">
+      <app-gallery-grid [images]="roomGallery"></app-gallery-grid>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container rd-layout">
+      <div class="rd-main">
+        <div appReveal>
+          <h2>About this room</h2>
+          <p class="rd-desc" *ngFor="let paragraph of r.description">{{ paragraph }}</p>
+        </div>
+
+        <div appReveal>
+          <h2>What's in your room</h2>
+          <ul class="rd-features">
+            <li *ngFor="let feature of r.features">
+              <span class="rd-features__icon"><span class="material-symbols-rounded">{{ feature.icon }}</span></span>
+              {{ feature.label }}
+            </li>
+          </ul>
+        </div>
+
+        <div appReveal>
+          <h2>Included with your stay</h2>
+          <ul class="rd-perks">
+            <li *ngFor="let perk of r.perks">
+              <span class="material-symbols-rounded filled">check_circle</span>{{ perk }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="rd-note" appReveal>
+          <span class="material-symbols-rounded">verified</span>
+          <p>
+            <strong>The Tridev promise:</strong> zero brokerage, a single refundable deposit of
+            ₹{{ r.deposit | number : '1.0-0' }}, and a proper licence agreement. Deposit refunds land
+            within 7 working days of checkout.
+          </p>
+        </div>
+      </div>
+
+      <aside class="rd-aside">
+        <div class="rd-book" appReveal="right">
+          <p class="rd-book__price">₹{{ r.price | number : '1.0-0' }}<span>/month per bed</span></p>
+          <ul class="rd-book__lines">
+            <li *ngIf="r.priceAc">
+              <span><span class="material-symbols-rounded rd-book__ac-ic">ac_unit</span>With AC</span>
+              <strong>₹{{ r.priceAc | number : '1.0-0' }}/mo</strong>
+            </li>
+            <li><span>Refundable deposit</span><strong>₹{{ r.deposit | number : '1.0-0' }}</strong></li>
+            <li><span>Brokerage</span><strong class="rd-book__zero">₹0</strong></li>
+            <li><span>Availability</span><strong>{{ r.availability }}</strong></li>
+          </ul>
+          <a routerLink="/book-visit" class="btn btn--primary btn--lg rd-book__cta">
+            <span class="material-symbols-rounded">event_available</span>Book a free visit
+          </a>
+          <a href="https://wa.me/918319023587" target="_blank" rel="noopener" class="btn btn--ghost rd-book__cta">
+            <span class="material-symbols-rounded">chat</span>Ask on WhatsApp
+          </a>
+          <p class="rd-book__fine">Reserve with a ₹2,000 token — fully adjusted against your first month.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <app-section-heading
+        eyebrow="Keep exploring"
+        title="Other rooms residents compare with this one"
+      ></app-section-heading>
+      <div class="rd-related">
+        <div *ngFor="let related of relatedRooms; let i = index" appReveal [revealDelay]="i * 100">
+          <app-room-card [room]="related"></app-room-card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <app-cta-section
+    [title]="'See the ' + r.name + ' in person'"
+    subtitle="Photos are honest, but the light through those windows is better live. Visits take 30 minutes."
+  ></app-cta-section>
+</ng-container>

@@ -1,0 +1,98 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.am-groups .container {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.am-group__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+
+  h2 {
+    font-size: 22px;
+  }
+}
+
+.am-group__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: $grad-primary;
+  color: #fff;
+  box-shadow: $shadow-brand;
+
+  .material-symbols-rounded {
+    font-size: 24px;
+  }
+}
+
+.am-group__grid {
+  display: grid;
+  gap: 18px;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.am-banner {
+  display: grid;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  background: $ink;
+  color: #fff;
+  box-shadow: $shadow-lg;
+
+  @include respond(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.am-banner__media {
+  min-height: 260px;
+  @include zoom-media;
+}
+
+.am-banner__body {
+  padding: 44px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  background:
+    radial-gradient(420px 260px at 100% 0%, rgba(47, 87, 136, 0.25), transparent 60%),
+    $ink;
+
+  @include respond(lg) {
+    padding: 60px 56px;
+  }
+
+  .eyebrow {
+    color: $gold-soft;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  p {
+    color: $muted-light;
+    font-size: 15px;
+  }
+
+  .btn {
+    margin-top: 8px;
+  }
+}

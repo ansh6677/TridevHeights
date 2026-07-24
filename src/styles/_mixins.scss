@@ -1,0 +1,65 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Mobile-first media query
+@mixin respond($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@mixin respond-max($bp) {
+  @media (max-width: (map.get($breakpoints, $bp) - 0.02px)) {
+    @content;
+  }
+}
+
+// Frosted glass panel (light)
+@mixin glass($blur: 18px, $bg-color: rgba(255, 255, 255, 0.75)) {
+  background: $bg-color;
+  -webkit-backdrop-filter: blur($blur) saturate(160%);
+  backdrop-filter: blur($blur) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+// Frosted glass panel (dark)
+@mixin glass-dark($blur: 18px) {
+  background: rgba(13, 19, 33, 0.52);
+  -webkit-backdrop-filter: blur($blur) saturate(140%);
+  backdrop-filter: blur($blur) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+// Lift on hover
+@mixin hover-lift($y: -6px) {
+  transition: transform 0.4s $ease, box-shadow 0.4s $ease;
+
+  &:hover {
+    transform: translateY($y);
+    box-shadow: $shadow-lg;
+  }
+}
+
+// Cover image that zooms on hover of $parent
+@mixin zoom-media {
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s $ease;
+  }
+
+  &:hover img {
+    transform: scale(1.06);
+  }
+}
+
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

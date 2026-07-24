@@ -1,0 +1,10 @@
+<div
+  class="heading"
+  [class.heading--left]="align === 'left'"
+  [class.heading--light]="light"
+  appReveal
+>
+  <p class="heading__eyebrow" *ngIf="eyebrow">{{ eyebrow }}</p>
+  <h2 class="heading__title">{{ title }}</h2>
+  <p class="heading__subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+</div>

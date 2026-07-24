@@ -1,0 +1,62 @@
+@use 'variables' as *;
+
+.heading {
+  max-width: 640px;
+  margin: 0 auto 52px;
+  text-align: center;
+
+  &--left {
+    margin-inline: 0;
+    text-align: left;
+  }
+}
+
+.heading__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $navy;
+  margin-bottom: 14px;
+
+  &::before,
+  .heading:not(.heading--left) &::after {
+    content: '';
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: $grad-gold;
+  }
+}
+
+.heading--left .heading__eyebrow::after {
+  content: none;
+}
+
+.heading__title {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  color: $ink;
+}
+
+.heading__subtitle {
+  margin-top: 14px;
+  color: $muted;
+  font-size: 16.5px;
+}
+
+.heading--light {
+  .heading__title {
+    color: #fff;
+  }
+
+  .heading__eyebrow {
+    color: $gold-soft;
+  }
+
+  .heading__subtitle {
+    color: $muted-light;
+  }
+}

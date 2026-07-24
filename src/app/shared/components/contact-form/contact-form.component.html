@@ -1,0 +1,39 @@
+<form class="cform" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="cform__row">
+    <div class="field">
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" type="text" formControlName="name" placeholder="Aarav Sharma" autocomplete="name" />
+      <span class="field__error" *ngIf="invalid('name')">Please tell us your name.</span>
+    </div>
+    <div class="field">
+      <label for="cf-phone">Phone</label>
+      <input id="cf-phone" type="tel" formControlName="phone" placeholder="+91 98XXX XXXXX" autocomplete="tel" />
+      <span class="field__error" *ngIf="invalid('phone')">A valid phone number helps us reach you.</span>
+    </div>
+  </div>
+
+  <div class="cform__row">
+    <div class="field">
+      <label for="cf-email">Email</label>
+      <input id="cf-email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+      <span class="field__error" *ngIf="invalid('email')">That email doesn't look right.</span>
+    </div>
+    <div class="field">
+      <label for="cf-subject">Topic</label>
+      <select id="cf-subject" formControlName="subject">
+        <option *ngFor="let s of subjects" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" formControlName="message" placeholder="Hi! I'm moving to Navi Mumbai in August and…"></textarea>
+    <span class="field__error" *ngIf="invalid('message')">A few more words will help us help you.</span>
+  </div>
+
+  <button type="submit" class="btn btn--primary btn--lg cform__submit" [disabled]="sending">
+    <span class="material-symbols-rounded">send</span>
+    {{ sending ? 'Sending…' : 'Send message' }}
+  </button>
+</form>

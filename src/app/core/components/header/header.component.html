@@ -1,0 +1,40 @@
+<header class="site-header" [class.site-header--solid]="isScrolled" [class.site-header--menu]="menuOpen">
+  <div class="container site-header__inner">
+    <a routerLink="/" class="brand" aria-label="Tridev Heights PG — home">
+      <img src="images/logo-mark.png" alt="" class="brand__mark" width="54" height="44" />
+      <span class="brand__text">
+        <span class="brand__name">Tridev <em>Heights</em></span>
+        <span class="brand__tag">A comfortable stay</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" [class.site-nav--open]="menuOpen" aria-label="Primary">
+      <a
+        *ngFor="let link of links"
+        [routerLink]="link.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: link.exact === true }"
+        class="site-nav__link"
+      >
+        {{ link.label }}
+      </a>
+      <a routerLink="/book-visit" class="btn btn--gold btn--shine site-nav__cta">
+        <span class="material-symbols-rounded">event_available</span>
+        Book a free visit
+      </a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a routerLink="/book-visit" class="btn btn--primary btn--shine btn--sm site-header__cta">Book a visit</a>
+      <button
+        class="nav-toggle"
+        [class.nav-toggle--active]="menuOpen"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

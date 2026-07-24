@@ -1,0 +1,25 @@
+@use 'mixins' as *;
+
+.cform {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cform__row {
+  display: grid;
+  gap: 20px;
+
+  @include respond(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cform__submit {
+  align-self: flex-start;
+
+  &[disabled] {
+    opacity: 0.65;
+    pointer-events: none;
+  }
+}

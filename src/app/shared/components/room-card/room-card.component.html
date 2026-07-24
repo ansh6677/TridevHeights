@@ -1,0 +1,40 @@
+<article class="room-card">
+  <a class="room-card__media" [routerLink]="['/rooms', room.slug]" [attr.aria-label]="room.name">
+    <img [src]="room.image" [alt]="room.name" loading="lazy" />
+    <span class="badge badge--gold room-card__popular" *ngIf="room.popular">
+      <span class="material-symbols-rounded filled">favorite</span> Most loved
+    </span>
+    <span class="badge badge--glass room-card__type">{{ room.typeLabel }}</span>
+  </a>
+
+  <div class="room-card__body">
+    <div class="room-card__top">
+      <h3>{{ room.name }}</h3>
+      <span class="room-card__rating">
+        <span class="material-symbols-rounded filled">star</span>
+        {{ room.rating }}
+        <em>({{ room.reviews }})</em>
+      </span>
+    </div>
+
+    <p class="room-card__tagline">{{ room.tagline }}</p>
+
+    <ul class="room-card__meta">
+      <li><span class="material-symbols-rounded">group</span>{{ room.occupancyLabel }}</li>
+      <li><span class="material-symbols-rounded">straighten</span>{{ room.size }}</li>
+      <li><span class="material-symbols-rounded">shower</span>Attached bath</li>
+    </ul>
+
+    <div class="room-card__foot">
+      <p class="room-card__price">
+        ₹{{ room.price | number : '1.0-0' }}<span>/month</span>
+        <em class="room-card__ac" *ngIf="room.priceAc">
+          <span class="material-symbols-rounded">ac_unit</span>AC ₹{{ room.priceAc | number : '1.0-0' }}
+        </em>
+      </p>
+      <a [routerLink]="['/rooms', room.slug]" class="btn btn--ghost btn--sm">
+        View room <span class="material-symbols-rounded">north_east</span>
+      </a>
+    </div>
+  </div>
+</article>

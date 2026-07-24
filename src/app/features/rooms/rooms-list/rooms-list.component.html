@@ -1,0 +1,55 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>Rooms</span>
+    </nav>
+    <p class="page-hero__eyebrow" appReveal>Rooms &amp; suites</p>
+    <h1 appReveal [revealDelay]="80">Four ways to live at Tridev Heights</h1>
+    <p class="page-hero__sub" appReveal [revealDelay]="150">
+      Every tier is air-conditioned, fully furnished and covered by the same all-inclusive rent —
+      the only choice you make is how much space you want to yourself.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="rooms-filters" appReveal>
+      <button
+        class="chip"
+        *ngFor="let type of types"
+        [class.active]="activeType === type.value"
+        (click)="setType(type.value)"
+      >
+        {{ type.label }}
+      </button>
+
+      <button class="chip rooms-filters__budget" *ngIf="maxBudget > 0" (click)="clearBudget()">
+        Under ₹{{ maxBudget | number : '1.0-0' }}
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+
+    <div class="rooms-grid" *ngIf="filteredRooms.length > 0; else noRooms">
+      <div *ngFor="let room of filteredRooms; let i = index" appReveal [revealDelay]="(i % 3) * 100">
+        <app-room-card [room]="room"></app-room-card>
+      </div>
+    </div>
+
+    <ng-template #noRooms>
+      <div class="rooms-empty" appReveal>
+        <span class="material-symbols-rounded">travel_explore</span>
+        <h2>No rooms match those filters</h2>
+        <p>Try widening the budget or switching the room type — or just ask us, we love a challenge.</p>
+        <button class="btn btn--primary" (click)="setType('all'); clearBudget()">Show every room</button>
+      </div>
+    </ng-template>
+  </div>
+</section>
+
+<app-cta-section
+  title="Can't decide between two rooms?"
+  subtitle="Visit us and see both in one trip. Our caretaker will walk you through the trade-offs honestly."
+></app-cta-section>

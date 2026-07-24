@@ -1,0 +1,216 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.visit {
+  &__layout {
+    display: grid;
+    gap: 48px;
+
+    @include respond(lg) {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+      align-items: start;
+    }
+  }
+
+  &__info-title {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-bottom: 28px;
+  }
+
+  &__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 22px;
+  }
+
+  &__step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 20px;
+    background: $surface;
+    border: 1px solid rgba($ink, 0.07);
+    border-radius: $radius-lg;
+    box-shadow: 0 10px 30px rgba($ink, 0.05);
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: $muted;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+  }
+
+  &__step-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba($navy, 0.12), rgba($navy-bright, 0.16));
+    color: $navy;
+
+    .material-symbols-rounded {
+      font-size: 26px;
+    }
+  }
+
+  &__step-num {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: $gold;
+    color: $ink;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  &__perks {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  &__perk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: $ink;
+    padding: 12px 14px;
+    border-radius: $radius;
+    background: rgba($navy, 0.06);
+
+    .material-symbols-rounded {
+      font-size: 20px;
+      color: $navy;
+    }
+  }
+
+  &__help {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px dashed rgba($ink, 0.14);
+
+    p {
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+  }
+
+  &__help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__panel {
+    background: $surface;
+    border: 1px solid rgba($ink, 0.07);
+    border-radius: $radius-xl;
+    box-shadow: 0 24px 70px rgba($ink, 0.1);
+    padding: 28px 22px;
+
+    @include respond(md) {
+      padding: 40px;
+    }
+  }
+
+  &__form {
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+  }
+
+  &__form-sub {
+    color: $muted;
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+  }
+
+  &__row {
+    display: grid;
+    gap: 0;
+
+    @include respond(sm) {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  }
+
+  &__slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  &__fine {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: $muted;
+  }
+
+  &__success {
+    text-align: center;
+    padding: 24px 4px;
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: $muted;
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto 26px;
+    }
+  }
+
+  &__success-icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $navy, $navy-bright);
+    color: $surface;
+    box-shadow: 0 18px 44px rgba($navy, 0.35);
+
+    .material-symbols-rounded {
+      font-size: 40px;
+    }
+  }
+
+  &__success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}

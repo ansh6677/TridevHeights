@@ -1,0 +1,14 @@
+<figure class="tcard">
+  <span class="tcard__quote-mark material-symbols-rounded filled">format_quote</span>
+  <div class="tcard__stars" [attr.aria-label]="testimonial.rating + ' star rating'">
+    <span class="material-symbols-rounded filled" *ngFor="let s of stars">star</span>
+  </div>
+  <blockquote class="tcard__quote">“{{ testimonial.quote }}”</blockquote>
+  <figcaption class="tcard__person">
+    <span class="tcard__avatar" aria-hidden="true">{{ initials }}</span>
+    <div>
+      <p class="tcard__name">{{ testimonial.name }}</p>
+      <p class="tcard__role">{{ testimonial.role }}</p>
+    </div>
+  </figcaption>
+</figure>

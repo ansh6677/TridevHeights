@@ -1,0 +1,76 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 30px 28px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  height: 100%;
+  @include hover-lift;
+}
+
+.tcard__quote-mark {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  font-size: 42px;
+  color: rgba(229, 170, 78, 0.28);
+}
+
+.tcard__stars {
+  display: flex;
+  gap: 2px;
+  color: $gold;
+
+  .material-symbols-rounded {
+    font-size: 17px;
+  }
+}
+
+.tcard__quote {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: $ink-soft;
+}
+
+.tcard__person {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px dashed $line;
+
+  .tcard__avatar {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: $grad-primary;
+    color: #fff;
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    border: 2px solid $gold-soft;
+  }
+}
+
+.tcard__name {
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.tcard__role {
+  font-size: 12.5px;
+  color: $muted;
+}

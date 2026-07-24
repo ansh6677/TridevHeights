@@ -1,0 +1,162 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.contact-layout {
+  display: grid;
+  gap: 44px;
+
+  @include respond(lg) {
+    grid-template-columns: 0.9fr 1.2fr;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.contact-info {
+  display: grid;
+  gap: 14px;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  transition: transform 0.35s $ease, box-shadow 0.35s, border-color 0.35s;
+
+  &:not(&--static):hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+    border-color: rgba(30, 58, 95, 0.35);
+  }
+
+  h3 {
+    font-size: 15.5px;
+  }
+
+  p {
+    margin-top: 3px;
+    font-size: 14px;
+    color: $muted;
+  }
+}
+
+.contact-card__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: $navy-tint;
+  color: $navy;
+
+  .material-symbols-rounded {
+    font-size: 22px;
+  }
+}
+
+.contact-form-panel {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: 34px 30px;
+
+  @include respond(lg) {
+    padding: 44px 42px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  > p {
+    color: $muted;
+    margin: 8px 0 28px;
+    font-size: 14.5px;
+  }
+}
+
+.contact-map-section {
+  padding-bottom: 96px;
+}
+
+.contact-map {
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+  border: 1px solid $line;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+    filter: saturate(0.85);
+  }
+}
+
+.insta-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border-radius: $radius-lg;
+  background: linear-gradient(120deg, rgba($gold, 0.12), rgba($navy, 0.07));
+  border: 1px solid rgba($gold, 0.35);
+  transition: transform 0.3s $ease, box-shadow 0.3s $ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-md;
+  }
+
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 3px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $navy;
+    margin: 0 0 6px;
+  }
+}
+
+.insta-card__qr {
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid rgba($gold, 0.5);
+  background: #fff;
+}
+
+.insta-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: $muted;
+
+  .material-symbols-rounded {
+    font-size: 15px;
+    color: $gold;
+  }
+}

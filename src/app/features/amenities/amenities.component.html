@@ -1,0 +1,56 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>Amenities</span>
+    </nav>
+    <p class="page-hero__eyebrow" appReveal>Amenities</p>
+    <h1 appReveal [revealDelay]="80">Ten essentials, sorted before you move in</h1>
+    <p class="page-hero__sub" appReveal [revealDelay]="150">
+      No fine print, no "chargeable extras" — Wi-Fi, AC, a geyser that works, and a caretaker who
+      picks up the phone. Everything below is included and maintained for you.
+    </p>
+  </div>
+</section>
+
+<section class="section am-groups">
+  <div class="container">
+    <div class="am-group" *ngFor="let group of groups">
+      <div class="am-group__head" appReveal>
+        <span class="am-group__icon"><span class="material-symbols-rounded">{{ group.icon }}</span></span>
+        <h2>{{ group.title }}</h2>
+      </div>
+      <div class="am-group__grid">
+        <div *ngFor="let amenity of group.amenities; let i = index" appReveal [revealDelay]="(i % 4) * 90">
+          <app-amenity-card [amenity]="amenity"></app-amenity-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="container am-banner" appReveal="scale">
+    <div class="am-banner__media">
+      <img class="am-banner__illustration" src="images/gallery/kitchen-illustration.svg" alt="Illustration of a shared kitchen with a gas stove" loading="lazy" />
+    </div>
+    <div class="am-banner__body">
+      <p class="eyebrow">Resident favourite</p>
+      <h2>Cook your own, on your own schedule</h2>
+      <p>
+        A gas stove and fridge on every floor mean you're never stuck without a hot meal — quick chai
+        at midnight, Maggi before an exam, or Sunday cooking with your roommates. Your kitchen, your
+        rules.
+      </p>
+      <a routerLink="/gallery" class="btn btn--primary">
+        <span class="material-symbols-rounded">photo_library</span>See it in the gallery
+      </a>
+    </div>
+  </div>
+</section>
+
+<app-cta-section
+  title="Amenity lists are easy. Come feel the place."
+  subtitle="A visit covers the rooms, the common areas — and yes, you can test the Wi-Fi."
+></app-cta-section>

@@ -1,0 +1,37 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>Gallery</span>
+    </nav>
+    <p class="page-hero__eyebrow" appReveal>Gallery</p>
+    <h1 appReveal [revealDelay]="80">Around the house, as it looks today</h1>
+    <p class="page-hero__sub" appReveal [revealDelay]="150">
+      No wide-angle tricks, no staging crew — these are the rooms, the food and the corners
+      residents photograph themselves. Click any image to view it full size.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-filters" appReveal>
+      <button
+        class="chip"
+        *ngFor="let category of categories"
+        [class.active]="activeCategory === category"
+        (click)="setCategory(category)"
+      >
+        {{ category }}
+      </button>
+    </div>
+
+    <app-gallery-grid [images]="images"></app-gallery-grid>
+  </div>
+</section>
+
+<app-cta-section
+  title="The camera misses the good parts"
+  subtitle="The evening light on the terrace, the smell of dinner at seven — some things need a visit."
+></app-cta-section>

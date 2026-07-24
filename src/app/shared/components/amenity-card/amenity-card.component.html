@@ -1,0 +1,9 @@
+<div class="amenity" [class.amenity--compact]="compact">
+  <span class="amenity__icon">
+    <span class="material-symbols-rounded">{{ amenity.icon }}</span>
+  </span>
+  <div>
+    <h3 class="amenity__name">{{ amenity.name }}</h3>
+    <p class="amenity__desc" *ngIf="!compact">{{ amenity.description }}</p>
+  </div>
+</div>
