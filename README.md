@@ -1,6 +1,6 @@
 # Tridev Heights PG — Premium Co-Living Website
 
-A polished, production-ready **Angular 19** website for Tridev Heights, a premium PG / co-living space in Rabale, Navi Mumbai. Built with NgModules (no standalone components), lazy-loaded feature modules, SCSS design tokens, Angular Material (snackbar), and a custom "Evergreen & Brass" design system — glassmorphism, gradients, scroll reveals, animated counters and a lightbox gallery included.
+A polished, production-ready **Angular 19** website for Tridev Heights, a premium PG / co-living brand with two properties in Navi Mumbai — **Rabale** and **Ghansoli**. Built with NgModules (no standalone components), lazy-loaded feature modules, SCSS design tokens, Angular Material (snackbar), and a custom "Evergreen & Brass" design system — glassmorphism, gradients, scroll reveals, animated counters and a lightbox gallery included.
 
 ## Quick start
 
@@ -10,20 +10,21 @@ npm start          # dev server → http://localhost:4200
 npm run build      # production build → dist/tridev-heights-pg
 ```
 
-Requires Node 18.19+ (tested on Node 22) and npm 9+.
+Requires Node 18.19+ (tested on Node 20 and 22) and npm 9+.
 
 ## Pages
 
 | Route | Description |
 |---|---|
-| `/` | Home — hero with search bar, featured rooms, amenities, stats, testimonials, gallery preview, nearby places, FAQ preview |
-| `/rooms` | All rooms with type chips + budget filter (reads `?type=` and `?budget=` query params from the home search) |
+| `/` | Home — hero with search bar (location, room type, budget), featured rooms, both locations, amenities, stats, testimonials, nearby places per location, FAQ preview |
+| `/locations` | Both properties — photos, address, phones, map, nearby places, directions (`#rabale`, `#ghansoli` anchors) |
+| `/rooms` | All rooms with location switch, type chips + budget filter (reads `?location=`, `?type=` and `?budget=`) |
 | `/rooms/:slug` | Room details — gallery, features, perks, sticky booking card, related rooms |
 | `/pricing` | Plans, inclusions, add-ons, "what we never charge", payment FAQs |
 | `/amenities` | All amenities grouped by category |
 | `/gallery` | Filterable masonry gallery with full-screen lightbox (keyboard navigable) |
 | `/contact` | Contact cards, enquiry form, embedded map |
-| `/book-visit` | Visit scheduler — reactive form with date/slot picker and success state |
+| `/book-visit` | Visit scheduler — location picker, date/slot picker, success state. Prefill with `?location=ghansoli&room=<slug>` |
 | `/faq` | All FAQs grouped by category |
 | `/privacy-policy` | Privacy policy |
 | `/404` + wildcard | Animated 404 page |
@@ -62,18 +63,18 @@ src/
 Nearly everything you'd want to change lives in two files:
 
 **1. Content — `src/app/core/services/data.service.ts`**
-Phone, WhatsApp, email, address, map embed, rooms (names, prices, photos, features), amenities, testimonials, FAQs, gallery images, stats, nearby places. Edit the arrays; every page updates automatically.
+Phone, WhatsApp, email, **locations** (address, phones, map embed, directions link, photos, nearby places — add a branch here and it appears everywhere), rooms (names, prices, photos, features), amenities, testimonials, FAQs, gallery images, stats, nearby places. Edit the arrays; every page updates automatically.
 
 **2. Look & feel — `src/styles/_variables.scss`**
 Brand colors (`$navy`, `$gold`, `$ink` — matched to the Tridev Heights logo), gradients, fonts, radii, shadows, breakpoints. Change `$navy`/`$gold` and the whole site re-themes.
 
 Other common tweaks:
 
-- **Room & gallery photos** — every photo lives in `public/images/` (`rooms/` and `gallery/`). All current photos are real photos of the property. Replace any file with your own photo of the *same filename* and it updates everywhere — no code changes needed. `data.service.ts` just points to these paths (e.g. `images/rooms/double-sharing-1.jpg`). Testimonial and team-member avatars are auto-generated initials (no photo needed) — add a real photo path back in the component if you'd like to use actual photos later.
-- **Hero background video** — `public/videos/hero-bg.mp4`, with `hero-poster.jpg` as the instant-load frame shown before the clip starts. Swap in your own footage (muted, loopable, ideally under 4–5 MB) — referenced directly in `home.component.html`.
+- **Room & gallery photos** — every photo lives in `public/images/` (`rooms/` for Rabale, `ghansoli/` for Ghansoli). All current photos are real photos of the property. Replace any file with your own photo of the *same filename* and it updates everywhere — no code changes needed. `data.service.ts` just points to these paths (e.g. `images/rooms/double-sharing-1.jpg`). Testimonial and team-member avatars are auto-generated initials (no photo needed) — add a real photo path back in the component if you'd like to use actual photos later.
+- **Hero slideshow** — images in `public/images/hero/`, listed in `heroSlides` in `data.service.ts`.
 - **Logo** — brand PNGs in `public/images/` (`logo-mark.png`, `logo-full.png`, `logo-full-badges.png`) and `public/favicon.png`, generated from the official Tridev Heights logo.
 - **SEO** — global tags in `src/index.html` (including JSON-LD `LodgingBusiness`); per-page titles in each component via `SeoService`.
-- **WhatsApp FAB** — number set in `app.component.html`.
+- **WhatsApp FAB & mobile quick-action bar** — use `contact.whatsapp` / `contact.phone` from `data.service.ts`.
 
 ## Tech notes
 

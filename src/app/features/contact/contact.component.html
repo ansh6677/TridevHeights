@@ -8,7 +8,7 @@
     <p class="page-hero__eyebrow" appReveal>Contact</p>
     <h1 appReveal [revealDelay]="80">Talk to a human, not a chatbot</h1>
     <p class="page-hero__sub" appReveal [revealDelay]="150">
-      Questions about rooms, food, deposits or your move date — we answer calls and messages
+      Questions about rooms, locations, deposits or your move date — we answer calls and messages
       every day, and replies rarely take more than a few hours.
     </p>
   </div>
@@ -46,13 +46,22 @@
           <p>{{ data.contact.hours }}</p>
         </div>
       </div>
-      <div class="contact-card contact-card--static" appReveal [revealDelay]="320">
-        <span class="contact-card__icon"><span class="material-symbols-rounded">location_on</span></span>
+      <a
+        class="contact-card"
+        *ngFor="let loc of data.locations; let i = index"
+        [href]="loc.directions"
+        target="_blank"
+        rel="noopener"
+        appReveal
+        [revealDelay]="320 + i * 80"
+      >
+        <span class="contact-card__icon"><span class="material-symbols-rounded filled">location_on</span></span>
         <div>
-          <h3>Find us</h3>
-          <p>{{ data.contact.address }}</p>
+          <h3>{{ loc.area }} <span class="badge badge--gold" *ngIf="loc.badge">{{ loc.badge }}</span></h3>
+          <p>{{ loc.address }}</p>
+          <span class="contact-card__link">Get directions<span class="material-symbols-rounded">north_east</span></span>
         </div>
-      </div>
+      </a>
 
       <a
         class="insta-card"
@@ -81,10 +90,23 @@
 
 <section class="section--tight contact-map-section">
   <div class="container">
+    <div class="seg" role="tablist" aria-label="Choose which location to show on the map">
+      <button
+        type="button"
+        role="tab"
+        class="seg__opt"
+        *ngFor="let loc of data.locations"
+        [class.active]="mapLocation.id === loc.id"
+        [attr.aria-selected]="mapLocation.id === loc.id"
+        (click)="mapLocation = loc"
+      >
+        <span class="material-symbols-rounded">location_on</span>{{ loc.area }}
+      </button>
+    </div>
     <div class="contact-map" appReveal="scale">
       <iframe
-        [src]="mapUrl"
-        title="Map showing Tridev Heights PG in Sector 20, Rabale, Navi Mumbai"
+        [src]="maps[mapLocation.id]"
+        [title]="'Map showing ' + mapLocation.name"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen

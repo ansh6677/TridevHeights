@@ -8,8 +8,8 @@
     <p class="page-hero__eyebrow" appReveal>Pricing</p>
     <h1 appReveal [revealDelay]="80">One number. Everything included.</h1>
     <p class="page-hero__sub" appReveal [revealDelay]="150">
-      Your rent covers AC, Wi-Fi, geyser, washing machine access and daily cleaning — no surprise line items.
-      No brokerage, no "maintenance charges", no surprises on the 1st.
+      Your rent covers Wi-Fi, geyser, washing machine access and daily cleaning (plus AC if you pick an
+      AC room). Same rent at Rabale and Ghansoli. No brokerage, no "maintenance charges", no surprises on the 1st.
     </p>
   </div>
 </section>
@@ -37,7 +37,7 @@
         <p class="plan__type">{{ room.typeLabel }}</p>
         <h2 class="plan__name">{{ room.name }}</h2>
         <p class="plan__price">
-          ₹{{ (withAc && room.priceAc ? room.priceAc : room.price) | number : '1.0-0' }}<span>/month per bed</span>
+          ₹{{ (withAc && room.priceAc ? room.priceAc : room.price) | number : '1.0-0' }}<span>/month{{ room.type === 'single' ? '' : ' per bed' }}</span>
         </p>
         <p class="plan__variant">
           <span class="material-symbols-rounded">{{ withAc ? 'ac_unit' : 'air' }}</span>
@@ -68,7 +68,7 @@
     <app-section-heading
       eyebrow="Always included"
       title="Every plan ships with the full house"
-      subtitle="Whichever tier you pick, the essentials are identical — same amenities, same caretaker, same people."
+      subtitle="Whichever room and location you pick, the essentials are identical — same amenities, same caretaker, same care."
     ></app-section-heading>
 
     <ul class="inclusions">

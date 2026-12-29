@@ -1,0 +1,132 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.loc-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  @include hover-lift(-6px);
+
+  &__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    @include zoom-media;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(13, 19, 33, 0.55));
+      pointer-events: none;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 1;
+
+    .material-symbols-rounded {
+      font-size: 16px;
+    }
+  }
+
+  &__count {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+    @include glass-dark(10px);
+
+    .material-symbols-rounded {
+      font-size: 17px;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 26px;
+
+    h3 {
+      font-size: 21px;
+      margin-top: 6px;
+    }
+  }
+
+  &__area {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b07f2e;
+
+    .material-symbols-rounded {
+      font-size: 17px;
+    }
+  }
+
+  &__tagline {
+    margin-top: 8px;
+    color: $muted;
+    font-size: 14.5px;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: $navy-tint;
+      color: $navy-dark;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .material-symbols-rounded {
+      font-size: 16px;
+    }
+  }
+
+  &__address {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed $line;
+    font-size: 13.5px;
+    color: $muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+}

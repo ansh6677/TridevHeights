@@ -1,0 +1,34 @@
+<article class="loc-card">
+  <a class="loc-card__media" routerLink="/locations" [fragment]="location.id" [attr.aria-label]="'See photos of ' + location.name">
+    <img [src]="location.cover" [alt]="location.name" loading="lazy" />
+    <span class="badge badge--gold loc-card__badge" *ngIf="location.badge">
+      <span class="material-symbols-rounded filled">new_releases</span>{{ location.badge }}
+    </span>
+    <span class="loc-card__count">
+      <span class="material-symbols-rounded">photo_library</span>{{ location.photos.length }} photos
+    </span>
+  </a>
+
+  <div class="loc-card__body">
+    <p class="loc-card__area"><span class="material-symbols-rounded filled">location_on</span>{{ location.area }}, Navi Mumbai</p>
+    <h3>{{ location.name }}</h3>
+    <p class="loc-card__tagline">{{ location.tagline }}</p>
+
+    <ul class="loc-card__chips">
+      <li *ngFor="let h of location.highlights">
+        <span class="material-symbols-rounded">check</span>{{ h }}
+      </li>
+    </ul>
+
+    <p class="loc-card__address">{{ location.address }}</p>
+
+    <div class="loc-card__actions">
+      <a class="btn btn--primary btn--sm" routerLink="/book-visit" [queryParams]="{ location: location.id }">
+        <span class="material-symbols-rounded">event_available</span>Book visit here
+      </a>
+      <a class="btn btn--ghost btn--sm" [href]="location.directions" target="_blank" rel="noopener">
+        <span class="material-symbols-rounded">directions</span>Directions
+      </a>
+    </div>
+  </div>
+</article>

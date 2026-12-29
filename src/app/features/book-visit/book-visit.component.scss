@@ -138,6 +138,16 @@
       font-size: 1.5rem;
       margin-bottom: 6px;
     }
+
+    > .field + .field,
+    > .field + .visit__row,
+    > .visit__row + .field {
+      margin-top: 20px;
+    }
+
+    .visit__submit {
+      margin-top: 26px;
+    }
   }
 
   &__form-sub {
@@ -148,7 +158,7 @@
 
   &__row {
     display: grid;
-    gap: 0;
+    gap: 20px;
 
     @include respond(sm) {
       grid-template-columns: 1fr 1fr;
@@ -212,5 +222,51 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
+  }
+}
+
+.visit__loc-addr {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  color: $muted;
+
+  .material-symbols-rounded {
+    font-size: 17px;
+    color: $navy;
+  }
+}
+
+.visit__success-dir {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px auto 0;
+  max-width: 440px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: $radius;
+  background: $navy-tint;
+  color: $navy-dark;
+  transition: transform 0.3s $ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  > .material-symbols-rounded {
+    font-size: 26px;
+  }
+
+  strong {
+    display: block;
+    font-size: 14.5px;
+  }
+
+  small {
+    display: block;
+    font-size: 12.5px;
+    color: $muted;
   }
 }

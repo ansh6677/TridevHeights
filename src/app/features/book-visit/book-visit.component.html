@@ -60,6 +60,29 @@
         <p class="visit__form-sub">Takes under a minute. We confirm on WhatsApp.</p>
 
         <div class="field">
+          <label id="bv-loc-label">Which location? *</label>
+          <div class="loc-pick" role="radiogroup" aria-labelledby="bv-loc-label">
+            <button
+              type="button"
+              role="radio"
+              class="loc-pick__opt"
+              *ngFor="let loc of locations"
+              [class.active]="form.value.location === loc.id"
+              [attr.aria-checked]="form.value.location === loc.id"
+              (click)="pickLocation(loc)"
+            >
+              <span class="loc-pick__opt__new" *ngIf="loc.badge">{{ loc.badge }}</span>
+              <strong><span class="material-symbols-rounded filled">location_on</span>{{ loc.area }}</strong>
+              <small>{{ loc.landmark }}</small>
+            </button>
+          </div>
+          <span class="field__error" *ngIf="invalid('location')">Pick the location you'd like to visit.</span>
+          <p class="visit__loc-addr" *ngIf="selectedLocation as loc">
+            <span class="material-symbols-rounded">home_pin</span>{{ loc.address }}
+          </p>
+        </div>
+
+        <div class="field">
           <label for="bv-name">Full name *</label>
           <input id="bv-name" type="text" formControlName="name" placeholder="e.g. Rohan Sharma" />
           <span class="field__error" *ngIf="invalid('name')">Please enter your name.</span>
@@ -149,10 +172,21 @@
         </div>
         <h2>You're on the list, {{ summary.name.split(' ')[0] }}!</h2>
         <p>
-          We've pencilled you in for the <strong>{{ summary.room }}</strong> tour on
-          <strong>{{ summary.date }}</strong> at <strong>{{ summary.slot }}</strong>. Expect a
-          WhatsApp confirmation from our team within the hour.
+          We've pencilled you in for the <strong>{{ summary.room }}</strong> tour
+          <ng-container *ngIf="summary.location as loc">at our <strong>{{ loc.area }}</strong> home</ng-container>
+          on <strong>{{ summary.date | date : 'EEE, d MMM' }}</strong> at <strong>{{ summary.slot }}</strong>.
+          Expect a WhatsApp confirmation from our team within the hour.
         </p>
+        <a
+          class="visit__success-dir"
+          *ngIf="summary.location as loc"
+          [href]="loc.directions"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="material-symbols-rounded">directions</span>
+          <span><strong>Directions to {{ loc.area }}</strong><small>{{ loc.address }}</small></span>
+        </a>
         <div class="visit__success-actions">
           <a class="btn btn--primary" routerLink="/rooms">Browse rooms meanwhile</a>
           <button class="btn btn--ghost" type="button" (click)="bookAnother()">

@@ -9,14 +9,6 @@ import { DataService } from '../../services/data.service';
 })
 export class FooterComponent {
   readonly year = new Date().getFullYear();
-  subscribed = false;
 
   constructor(public data: DataService) {}
-
-  subscribe(input: HTMLInputElement): void {
-    if (input.value.trim().length > 3) {
-      this.subscribed = true;
-      input.value = '';
-    }
-  }
 }

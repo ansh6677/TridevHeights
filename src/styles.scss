@@ -133,6 +133,8 @@ h1, h2, h3, h4 {
 .visit__perks > *,
 .visit__steps > *,
 .why > *,
+.loc-grid > *,
+.loc-pick > *,
 .hero__search > *,
 .am-banner > * {
   min-width: 0;
@@ -537,6 +539,280 @@ h1, h2, h3, h4 {
   animation-duration: 7.5s;
 }
 
+// ---- Nearby places (home + locations page) ----
+.nearby-grid {
+  display: grid;
+  gap: 16px;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.nearby {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  transition: transform 0.35s $ease, box-shadow 0.35s $ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+
+  h3 {
+    font-size: 15px;
+  }
+
+  p {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+}
+
+.nearby__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: $gold-tint;
+  color: #b07f2e;
+
+  .material-symbols-rounded {
+    font-size: 23px;
+  }
+}
+
+.nearby__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.nearby__time {
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: $navy-dark;
+  background: $navy-tint;
+  border-radius: 999px;
+  padding: 6px 13px;
+  white-space: nowrap;
+}
+
+.nearby-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 36px;
+  color: $muted;
+  font-size: 14.5px;
+  text-align: center;
+
+  .material-symbols-rounded {
+    color: $navy;
+    font-size: 20px;
+  }
+
+  a {
+    color: $navy;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+
+// ---- Segmented switch (location tabs, map tabs) ----
+.seg {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 36px;
+  padding: 6px;
+  background: $surface;
+  border: 1px solid rgba($ink, 0.08);
+  border-radius: 999px;
+  box-shadow: $shadow-sm;
+
+  &--left {
+    margin-left: 0;
+  }
+}
+
+.seg__opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 22px;
+  white-space: nowrap;
+  border-radius: 999px;
+  font-family: $font-heading;
+  font-size: 14px;
+  font-weight: 500;
+  color: $muted;
+  transition: all 0.3s $ease;
+
+  .material-symbols-rounded {
+    font-size: 18px;
+  }
+
+  &:hover {
+    color: $navy;
+  }
+
+  &.active {
+    background: $grad-primary;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(30, 58, 95, 0.28);
+  }
+
+  @include respond-max(sm) {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+}
+
+// ---- Location picker (radio cards used in forms) ----
+.loc-pick {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.loc-pick__opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 16px;
+  text-align: left;
+  border: 1.5px solid $line;
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+
+  strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: $font-heading;
+    font-size: 15px;
+    font-weight: 600;
+    color: $ink;
+  }
+
+  small {
+    font-size: 12.5px;
+    color: $muted;
+    line-height: 1.4;
+  }
+
+  .material-symbols-rounded {
+    font-size: 18px;
+    color: $navy;
+  }
+
+  &__new {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: $grad-gold;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: $ink;
+  }
+
+  &:hover {
+    border-color: rgba(30, 58, 95, 0.45);
+  }
+
+  &.active {
+    border-color: $navy;
+    background: $navy-tint;
+    box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.12);
+  }
+}
+
+// ---- Mobile quick-action bar (phones only) ----
+.mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  @include glass(18px, rgba(255, 255, 255, 0.94));
+  border: none;
+  border-top: 1px solid $line;
+  box-shadow: 0 -10px 30px rgba(13, 19, 33, 0.1);
+
+  @include respond(md) {
+    display: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 8px;
+    border-radius: 14px;
+    font-family: $font-heading;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: $navy-dark;
+    background: $navy-tint;
+
+    .material-symbols-rounded {
+      font-size: 19px;
+    }
+  }
+
+  &__wa {
+    background: #e3f7eb !important;
+    color: #168a47 !important;
+  }
+
+  &__book {
+    background: $grad-gold !important;
+    color: $ink !important;
+    box-shadow: $shadow-brand;
+  }
+}
+
+// Leave room for the bar so the footer isn't hidden behind it.
+body {
+  @include respond-max(md) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
 // ---- WhatsApp FAB ----
 .whatsapp-fab {
   position: fixed;
@@ -561,6 +837,11 @@ h1, h2, h3, h4 {
   svg {
     width: 27px;
     height: 27px;
+  }
+
+  // On phones the bottom bar already has WhatsApp.
+  @include respond-max(md) {
+    display: none;
   }
 }
 

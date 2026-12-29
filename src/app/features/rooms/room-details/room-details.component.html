@@ -62,6 +62,24 @@
           </ul>
         </div>
 
+        <div appReveal>
+          <h2>Available at both locations</h2>
+          <p class="rd-desc">Same room, same rent — pick whichever is closer to you.</p>
+          <div class="rd-locs">
+            <div class="rd-loc" *ngFor="let loc of data.locations">
+              <span class="rd-loc__icon"><span class="material-symbols-rounded filled">location_on</span></span>
+              <div>
+                <h3>{{ loc.area }} <span class="badge badge--gold" *ngIf="loc.badge">{{ loc.badge }}</span></h3>
+                <p>{{ loc.landmark }}</p>
+                <div class="rd-loc__links">
+                  <a routerLink="/book-visit" [queryParams]="{ location: loc.id, room: r.slug }">Book visit</a>
+                  <a [href]="loc.directions" target="_blank" rel="noopener">Directions</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="rd-note" appReveal>
           <span class="material-symbols-rounded">verified</span>
           <p>
@@ -74,7 +92,7 @@
 
       <aside class="rd-aside">
         <div class="rd-book" appReveal="right">
-          <p class="rd-book__price">₹{{ r.price | number : '1.0-0' }}<span>/month per bed</span></p>
+          <p class="rd-book__price">₹{{ r.price | number : '1.0-0' }}<span>/month{{ r.type === 'single' ? '' : ' per bed' }}</span></p>
           <ul class="rd-book__lines">
             <li *ngIf="r.priceAc">
               <span><span class="material-symbols-rounded rd-book__ac-ic">ac_unit</span>With AC</span>
@@ -84,10 +102,10 @@
             <li><span>Brokerage</span><strong class="rd-book__zero">₹0</strong></li>
             <li><span>Availability</span><strong>{{ r.availability }}</strong></li>
           </ul>
-          <a routerLink="/book-visit" class="btn btn--primary btn--lg rd-book__cta">
+          <a routerLink="/book-visit" [queryParams]="{ room: r.slug }" class="btn btn--primary btn--lg rd-book__cta">
             <span class="material-symbols-rounded">event_available</span>Book a free visit
           </a>
-          <a href="https://wa.me/918319023587" target="_blank" rel="noopener" class="btn btn--ghost rd-book__cta">
+          <a [href]="data.contact.whatsapp" target="_blank" rel="noopener" class="btn btn--ghost rd-book__cta">
             <span class="material-symbols-rounded">chat</span>Ask on WhatsApp
           </a>
           <p class="rd-book__fine">Reserve with a ₹2,000 token — fully adjusted against your first month.</p>

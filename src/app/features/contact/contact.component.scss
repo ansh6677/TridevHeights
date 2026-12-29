@@ -42,6 +42,9 @@
   }
 
   h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 15.5px;
   }
 
@@ -158,5 +161,19 @@
   .material-symbols-rounded {
     font-size: 15px;
     color: $gold;
+  }
+}
+
+.contact-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: $navy;
+
+  .material-symbols-rounded {
+    font-size: 15px;
   }
 }

@@ -12,6 +12,7 @@ import { FaqAccordionComponent } from './components/faq-accordion/faq-accordion.
 import { CtaSectionComponent } from './components/cta-section/cta-section.component';
 import { ContactFormComponent } from './components/contact-form/contact-form.component';
 import { GalleryGridComponent } from './components/gallery-grid/gallery-grid.component';
+import { LocationCardComponent } from './components/location-card/location-card.component';
 import { RevealDirective } from './directives/reveal.directive';
 import { CountUpDirective } from './directives/count-up.directive';
 
@@ -24,6 +25,7 @@ const DECLARATIONS = [
   CtaSectionComponent,
   ContactFormComponent,
   GalleryGridComponent,
+  LocationCardComponent,
   RevealDirective,
   CountUpDirective
 ];

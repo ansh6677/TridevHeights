@@ -23,7 +23,7 @@ export class AmenitiesComponent implements OnInit {
   ngOnInit(): void {
     this.seo.update(
       'Amenities',
-      '10 amenities at Tridev Heights PG — Wi-Fi, AC, geyser, washing machine, personal cupboard & fridge, gas stove, 24×7 CCTV, caretaker and daily cleaning.'
+      '10 amenities at Tridev Heights PG, Rabale & Ghansoli — Wi-Fi, AC rooms, geyser, washing machine, personal cupboard & fridge, gas stove, 24×7 CCTV, caretaker and daily cleaning.'
     );
 
     const order: { title: Amenity['category']; icon: string }[] = [

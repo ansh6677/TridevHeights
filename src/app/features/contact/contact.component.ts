@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DataService } from '../../core/services/data.service';
 import { SeoService } from '../../core/services/seo.service';
+import { LocationId, PgLocation } from '../../core/models';
 
 @Component({
   selector: 'app-contact',
@@ -10,16 +11,20 @@ import { SeoService } from '../../core/services/seo.service';
   styleUrls: ['./contact.component.scss']
 })
 export class ContactComponent implements OnInit {
-  mapUrl: SafeResourceUrl;
+  readonly maps: Record<LocationId, SafeResourceUrl>;
+  mapLocation: PgLocation;
 
   constructor(public data: DataService, private seo: SeoService, sanitizer: DomSanitizer) {
-    this.mapUrl = sanitizer.bypassSecurityTrustResourceUrl(this.data.contact.mapEmbed);
+    this.maps = Object.fromEntries(
+      this.data.locations.map((l) => [l.id, sanitizer.bypassSecurityTrustResourceUrl(l.mapEmbed)])
+    ) as Record<LocationId, SafeResourceUrl>;
+    this.mapLocation = this.data.locations[0];
   }
 
   ngOnInit(): void {
     this.seo.update(
       'Contact',
-      'Call, WhatsApp, email or drop by — Tridev Heights PG, Sector 20, Rabale, Navi Mumbai. Visits daily 9 AM to 8 PM.'
+      'Call, WhatsApp, email or drop by — Tridev Heights PG in Rabale and Ghansoli, Navi Mumbai. Visits daily 9 AM to 8 PM.'
     );
   }
 }

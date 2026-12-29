@@ -53,3 +53,58 @@
     margin: 0 auto 24px;
   }
 }
+
+.rooms-loc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+
+  &__label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  .seg {
+    margin-bottom: 0;
+  }
+}
+
+.rooms-locbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-bottom: 26px;
+  padding: 16px 20px;
+  border-radius: $radius;
+  background: $gold-tint;
+  border: 1px solid rgba($gold, 0.35);
+
+  > .material-symbols-rounded {
+    color: #b07f2e;
+    font-size: 28px;
+  }
+
+  p {
+    flex: 1 1 280px;
+    min-width: 0;
+    font-size: 14.5px;
+
+    span {
+      display: block;
+      color: $muted;
+      font-size: 13.5px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

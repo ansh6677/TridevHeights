@@ -21,6 +21,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   readonly links: NavLink[] = [
     { label: 'Home', path: '/', exact: true },
     { label: 'Rooms', path: '/rooms' },
+    { label: 'Locations', path: '/locations' },
     { label: 'Pricing', path: '/pricing' },
     { label: 'Amenities', path: '/amenities' },
     { label: 'Gallery', path: '/gallery' },

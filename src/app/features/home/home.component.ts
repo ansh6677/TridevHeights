@@ -2,7 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/co
 import { Router } from '@angular/router';
 import { DataService } from '../../core/services/data.service';
 import { SeoService } from '../../core/services/seo.service';
-import { Faq, Room } from '../../core/models';
+import { Faq, PgLocation, Room } from '../../core/models';
 
 @Component({
   selector: 'app-home',
@@ -22,22 +22,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   private testimonialTimer?: number;
 
   // Hero search state
+  searchLocation = '';
   searchType = 'all';
-  moveIn = '';
   budget = '';
 
-  /** Move-in can't be in the past; capped 3 months out. Local date, not UTC. */
-  private static toLocalISO(d: Date): string {
-    const y = d.getFullYear();
-    const m = `${d.getMonth() + 1}`.padStart(2, '0');
-    const day = `${d.getDate()}`.padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  }
-
-  readonly today = HomeComponent.toLocalISO(new Date());
-  readonly maxDate = HomeComponent.toLocalISO(
-    new Date(new Date().setMonth(new Date().getMonth() + 3))
-  );
+  /** Location whose nearby places are shown in the "Location" section. */
+  nearbyLocation!: PgLocation;
 
   readonly roomTypes = [
     { value: 'all', label: 'Select room' },
@@ -57,10 +47,11 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.seo.update(
-      'Premium Co-Living in Rabale, Navi Mumbai',
-      'Designer rooms with AC, Wi-Fi, geyser and daily cleaning, plus a real community — fully managed with zero brokerage. Book a free visit to Tridev Heights PG.'
+      'Premium PG in Rabale & Ghansoli, Navi Mumbai',
+      'Fully-furnished AC and non-AC rooms with Wi-Fi, geyser and daily cleaning at Rabale and Ghansoli — same rent at both, zero brokerage. Book a free visit to Tridev Heights PG.'
     );
     this.featuredRooms = this.data.rooms.slice(0, 3);
+    this.nearbyLocation = this.data.locations[0];
     this.faqPreview = this.data.faqs.slice(0, 4);
 
     // Auto-sliding hero background
@@ -99,6 +90,9 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   searchRooms(): void {
     const queryParams: Record<string, string> = {};
+    if (this.searchLocation) {
+      queryParams['location'] = this.searchLocation;
+    }
     if (this.searchType !== 'all') {
       queryParams['type'] = this.searchType;
     }

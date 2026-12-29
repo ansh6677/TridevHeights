@@ -19,11 +19,13 @@ interface FaqGroup {
 })
 export class FaqPageComponent {
   readonly groups: FaqGroup[];
+  readonly phone: string;
 
   constructor(private readonly data: DataService, seo: SeoService) {
+    this.phone = data.contact.phone;
     seo.update(
       'FAQs',
-      'Answers to the most common questions about living at Tridev Heights PG — booking, payments, food, guests, notice periods and more.'
+      'Answers to the most common questions about living at Tridev Heights PG, Rabale & Ghansoli — locations, booking, payments, guests, notice periods and more.'
     );
 
     const meta: Array<Omit<FaqGroup, 'faqs'>> = [

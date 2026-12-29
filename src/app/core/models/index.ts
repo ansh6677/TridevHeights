@@ -76,3 +76,33 @@ export interface WhyUsPoint {
   title: string;
   text: string;
 }
+
+export type LocationId = 'rabale' | 'ghansoli';
+
+export interface LocationPhone {
+  label: string;
+  href: string;
+}
+
+/** One Tridev Heights property. Rent and room types are the same at every location. */
+export interface PgLocation {
+  id: LocationId;
+  name: string;
+  /** Short label for chips and badges, e.g. "Ghansoli". */
+  area: string;
+  badge?: string;
+  tagline: string;
+  address: string;
+  landmark: string;
+  phones: LocationPhone[];
+  /** Google Maps embed URL for the iframe. */
+  mapEmbed: string;
+  /** Opens the Google Maps listing (works in the Maps app on phones). */
+  mapLink: string;
+  /** Turn-by-turn directions from the visitor's current position. */
+  directions: string;
+  cover: string;
+  highlights: string[];
+  photos: GalleryImage[];
+  nearby: NearbyPlace[];
+}

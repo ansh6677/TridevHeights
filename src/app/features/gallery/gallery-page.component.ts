@@ -18,7 +18,7 @@ export class GalleryPageComponent implements OnInit {
   ngOnInit(): void {
     this.seo.update(
       'Gallery',
-      'Photos from around Tridev Heights PG, Rabale — rooms, common areas and everyday life at the property.'
+      'Real photos of Tridev Heights PG in Rabale and Ghansoli, Navi Mumbai — rooms, buildings and parking.'
     );
     this.categories = ['All', ...new Set(this.data.gallery.map((img) => img.category))];
   }

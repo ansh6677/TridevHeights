@@ -14,9 +14,11 @@
 
   <div class="cform__row">
     <div class="field">
-      <label for="cf-email">Email</label>
-      <input id="cf-email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
-      <span class="field__error" *ngIf="invalid('email')">That email doesn't look right.</span>
+      <label for="cf-location">Preferred location</label>
+      <select id="cf-location" formControlName="location">
+        <option value="">Either / not sure</option>
+        <option *ngFor="let loc of locations" [value]="loc.id">{{ loc.area }}</option>
+      </select>
     </div>
     <div class="field">
       <label for="cf-subject">Topic</label>
@@ -24,6 +26,12 @@
         <option *ngFor="let s of subjects" [value]="s">{{ s }}</option>
       </select>
     </div>
+  </div>
+
+  <div class="field">
+    <label for="cf-email">Email</label>
+    <input id="cf-email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+    <span class="field__error" *ngIf="invalid('email')">That email doesn't look right.</span>
   </div>
 
   <div class="field">

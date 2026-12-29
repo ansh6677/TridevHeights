@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, ValidationErrors, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ActivatedRoute } from '@angular/router';
 
 import { DataService } from '../../core/services/data.service';
 import { FormMailService } from '../../core/services/form-mail.service';
 import { SeoService } from '../../core/services/seo.service';
-import { Room } from '../../core/models';
+import { PgLocation, Room } from '../../core/models';
 
 /** Local (not UTC) yyyy-mm-dd, so the "today" cut-off is correct in IST. */
 function localISODate(d: Date): string {
@@ -45,8 +46,10 @@ export class BookVisitComponent {
   private readonly data = inject(DataService);
   private readonly snackBar = inject(MatSnackBar);
   private readonly mail = inject(FormMailService);
+  private readonly route = inject(ActivatedRoute);
 
   readonly rooms: Room[] = this.data.rooms;
+  readonly locations: PgLocation[] = this.data.locations;
   readonly slots = ['10:00 AM', '12:30 PM', '3:00 PM', '5:30 PM', '7:00 PM'];
 
   /** Earliest selectable day — today, in the visitor's own timezone. */
@@ -86,6 +89,7 @@ export class BookVisitComponent {
   submitted = false;
 
   readonly form = this.fb.nonNullable.group({
+    location: ['', Validators.required],
     name: ['', [Validators.required, Validators.minLength(2)]],
     phone: ['', [Validators.required, Validators.pattern(/^[0-9+\-\s()]{10,15}$/)]],
     email: ['', [Validators.email]],
@@ -98,8 +102,29 @@ export class BookVisitComponent {
   constructor(seo: SeoService) {
     seo.update(
       'Book a free visit',
-      'Schedule a free guided tour of Tridev Heights PG in Rabale, Navi Mumbai. Pick a slot, meet the residents and see the rooms — zero obligation.'
+      'Schedule a free guided tour of Tridev Heights PG in Rabale or Ghansoli, Navi Mumbai. Pick a slot, meet the residents and see the rooms — zero obligation.'
     );
+
+    // Pre-fill from links like /book-visit?location=ghansoli&room=double-sharing-room
+    const params = this.route.snapshot.queryParamMap;
+    const location = params.get('location');
+    const room = params.get('room');
+    if (this.data.isLocationId(location)) {
+      this.form.patchValue({ location });
+    }
+    if (room && this.rooms.some((r) => r.slug === room)) {
+      this.form.patchValue({ roomType: room });
+    }
+  }
+
+  /** The location currently picked in the form, if any. */
+  get selectedLocation(): PgLocation | undefined {
+    return this.data.getLocation(this.form.controls.location.value);
+  }
+
+  pickLocation(location: PgLocation): void {
+    this.form.patchValue({ location: location.id });
+    this.form.controls.location.markAsTouched();
   }
 
   get contact() {
@@ -110,6 +135,7 @@ export class BookVisitComponent {
     const v = this.form.getRawValue();
     const room = this.rooms.find((r) => r.slug === v.roomType);
     return {
+      location: this.selectedLocation,
       name: v.name,
       room: room ? room.typeLabel : 'Any room',
       date: v.date,
@@ -136,7 +162,10 @@ export class BookVisitComponent {
     const v = this.form.getRawValue();
     const room = this.rooms.find((r) => r.slug === v.roomType);
 
-    const ok = await this.mail.send('Tridev Heights — New Visit Booking', {
+    const location = this.data.getLocation(v.location);
+
+    const ok = await this.mail.send(`Tridev Heights — New Visit Booking (${location?.area ?? v.location})`, {
+      location: location ? `${location.area} — ${location.address}` : v.location,
       name: v.name,
       phone: v.phone,
       email: v.email || 'Not provided',
@@ -162,6 +191,8 @@ export class BookVisitComponent {
 
   bookAnother(): void {
     this.submitted = false;
+    const location = this.form.controls.location.value;
     this.form.reset();
+    this.form.patchValue({ location });
   }
 }

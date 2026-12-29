@@ -19,7 +19,7 @@ export class RoomDetailsComponent implements OnInit, OnDestroy {
   private sub?: Subscription;
 
   constructor(
-    private data: DataService,
+    public data: DataService,
     private route: ActivatedRoute,
     private router: Router,
     private seo: SeoService

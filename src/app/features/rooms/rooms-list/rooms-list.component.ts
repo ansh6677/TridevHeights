@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { DataService } from '../../../core/services/data.service';
 import { SeoService } from '../../../core/services/seo.service';
-import { Room } from '../../../core/models';
+import { PgLocation, Room } from '../../../core/models';
 
 interface TypeFilter {
   value: string;
@@ -20,6 +20,8 @@ export class RoomsListComponent implements OnInit, OnDestroy {
   rooms: Room[] = [];
   activeType = 'all';
   maxBudget = 0;
+  /** Set when the visitor arrived from the home search with a location picked. */
+  location?: PgLocation;
 
   readonly types: TypeFilter[] = [
     { value: 'all', label: 'All rooms' },
@@ -30,12 +32,12 @@ export class RoomsListComponent implements OnInit, OnDestroy {
 
   private sub?: Subscription;
 
-  constructor(private data: DataService, private route: ActivatedRoute, private seo: SeoService) {}
+  constructor(public data: DataService, private route: ActivatedRoute, private seo: SeoService) {}
 
   ngOnInit(): void {
     this.seo.update(
       'Rooms & Suites',
-      'Triple sharing, double sharing and private single rooms at Tridev Heights PG, Rabale — with AC and non-AC options, fully furnished, move-in ready.'
+      'Triple sharing, double sharing and private single rooms at Tridev Heights PG, Rabale & Ghansoli — AC and non-AC options, fully furnished, same rent at both locations.'
     );
     this.rooms = this.data.rooms;
 
@@ -44,6 +46,7 @@ export class RoomsListComponent implements OnInit, OnDestroy {
       if (type && this.types.some((t) => t.value === type)) {
         this.activeType = type;
       }
+      this.location = this.data.getLocation(params.get('location'));
       const budget = Number(params.get('budget'));
       this.maxBudget = Number.isFinite(budget) && budget > 0 ? budget : 0;
     });
@@ -63,6 +66,10 @@ export class RoomsListComponent implements OnInit, OnDestroy {
 
   setType(type: string): void {
     this.activeType = type;
+  }
+
+  setLocation(location?: PgLocation): void {
+    this.location = location;
   }
 
   clearBudget(): void {

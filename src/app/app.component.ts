@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { DataService } from './core/services/data.service';
 import { animate, query, style, transition, trigger } from '@angular/animations';
 
 @Component({
@@ -23,6 +24,8 @@ import { animate, query, style, transition, trigger } from '@angular/animations'
   ]
 })
 export class AppComponent {
+  constructor(public data: DataService) {}
+
   prepareRoute(outlet: RouterOutlet): string {
     return outlet?.activatedRouteData?.['animation'] ?? '';
   }

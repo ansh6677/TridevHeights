@@ -6,16 +6,46 @@
       <span>Rooms</span>
     </nav>
     <p class="page-hero__eyebrow" appReveal>Rooms &amp; suites</p>
-    <h1 appReveal [revealDelay]="80">Four ways to live at Tridev Heights</h1>
+    <h1 appReveal [revealDelay]="80">Three ways to live at Tridev Heights</h1>
     <p class="page-hero__sub" appReveal [revealDelay]="150">
-      Every tier is air-conditioned, fully furnished and covered by the same all-inclusive rent —
-      the only choice you make is how much space you want to yourself.
+      Every room is fully furnished, comes in AC or non-AC, and costs the same at Rabale and
+      Ghansoli — the only choice you make is how much space you want to yourself.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
+    <div class="rooms-loc" appReveal>
+      <span class="rooms-loc__label">Location</span>
+      <div class="seg seg--left">
+        <button type="button" class="seg__opt" [class.active]="!location" (click)="setLocation()">Both</button>
+        <button
+          type="button"
+          class="seg__opt"
+          *ngFor="let loc of data.locations"
+          [class.active]="location?.id === loc.id"
+          (click)="setLocation(loc)"
+        >
+          <span class="material-symbols-rounded">location_on</span>{{ loc.area }}
+        </button>
+      </div>
+    </div>
+
+    <div class="rooms-locbar" *ngIf="location as loc" appReveal>
+      <span class="material-symbols-rounded filled">home_pin</span>
+      <p>
+        <strong>All room types available at {{ loc.area }}</strong> — same rent as our other location.
+        <span>{{ loc.address }}</span>
+      </p>
+      <div class="rooms-locbar__actions">
+        <a class="btn btn--ghost btn--sm" [href]="loc.directions" target="_blank" rel="noopener">
+          <span class="material-symbols-rounded">directions</span>Directions
+        </a>
+        <a class="btn btn--primary btn--sm" routerLink="/book-visit" [queryParams]="{ location: loc.id }">Book visit</a>
+      </div>
+    </div>
+
     <div class="rooms-filters" appReveal>
       <button
         class="chip"

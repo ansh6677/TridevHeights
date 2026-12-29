@@ -23,6 +23,10 @@ const routes: Routes = [
     loadChildren: () => import('./features/amenities/amenities.module').then((m) => m.AmenitiesModule)
   },
   {
+    path: 'locations',
+    loadChildren: () => import('./features/locations/locations.module').then((m) => m.LocationsModule)
+  },
+  {
     path: 'gallery',
     loadChildren: () => import('./features/gallery/gallery.module').then((m) => m.GalleryModule)
   },

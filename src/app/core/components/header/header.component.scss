@@ -87,12 +87,17 @@
 
   &__link {
     position: relative;
-    padding: 9px 15px;
-    font-size: 14.5px;
+    padding: 9px 11px;
+    font-size: 14px;
     font-weight: 500;
     border-radius: 999px;
     opacity: 0.85;
     transition: opacity 0.25s, background 0.25s, color 0.25s;
+
+    @include respond(xl) {
+      padding: 9px 14px;
+      font-size: 14.5px;
+    }
 
     &::after {
       content: '';

@@ -1,0 +1,102 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span class="material-symbols-rounded">chevron_right</span>
+      <span>Locations</span>
+    </nav>
+    <p class="page-hero__eyebrow" appReveal>Our locations</p>
+    <h1 appReveal [revealDelay]="80">Two homes in Navi Mumbai. <span class="gold">Same rent at both.</span></h1>
+    <p class="page-hero__sub" appReveal [revealDelay]="150">
+      Pick the one closer to your office or college — rooms, amenities, deposit and rent are exactly
+      the same at Rabale and Ghansoli.
+    </p>
+
+    <div class="loc-jump" appReveal [revealDelay]="220">
+      <a *ngFor="let loc of data.locations" class="loc-jump__item" routerLink="/locations" [fragment]="loc.id">
+        <span class="material-symbols-rounded filled">location_on</span>
+        <span>
+          <strong>{{ loc.area }}</strong>
+          <small>{{ loc.landmark }}</small>
+        </span>
+        <em *ngIf="loc.badge">{{ loc.badge }}</em>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section loc-section" *ngFor="let loc of data.locations; let odd = odd" [id]="loc.id" [class.section--tint]="odd">
+  <div class="container">
+    <div class="loc-head" appReveal>
+      <div>
+        <p class="eyebrow">
+          <span class="material-symbols-rounded filled">location_on</span>{{ loc.area }}, Navi Mumbai
+          <span class="badge badge--gold" *ngIf="loc.badge">{{ loc.badge }}</span>
+        </p>
+        <h2>{{ loc.name }}</h2>
+        <p class="loc-head__tagline">{{ loc.tagline }}</p>
+      </div>
+      <div class="loc-head__actions">
+        <a class="btn btn--primary" routerLink="/book-visit" [queryParams]="{ location: loc.id }">
+          <span class="material-symbols-rounded">event_available</span>Book a visit at {{ loc.area }}
+        </a>
+        <a class="btn btn--ghost" [href]="loc.directions" target="_blank" rel="noopener">
+          <span class="material-symbols-rounded">directions</span>Get directions
+        </a>
+      </div>
+    </div>
+
+    <app-gallery-grid [images]="loc.photos"></app-gallery-grid>
+
+    <div class="loc-info">
+      <div class="loc-info__details" appReveal="left">
+        <div class="loc-line">
+          <span class="loc-line__icon"><span class="material-symbols-rounded">home_pin</span></span>
+          <div>
+            <h3>Address</h3>
+            <p>{{ loc.address }}</p>
+            <a [href]="loc.mapLink" target="_blank" rel="noopener">Open in Google Maps<span class="material-symbols-rounded">north_east</span></a>
+          </div>
+        </div>
+        <div class="loc-line">
+          <span class="loc-line__icon"><span class="material-symbols-rounded">call</span></span>
+          <div>
+            <h3>Call this branch</h3>
+            <p><ng-container *ngFor="let ph of loc.phones; let last = last"><a [href]="ph.href">{{ ph.label }}</a><span *ngIf="!last"> · </span></ng-container></p>
+          </div>
+        </div>
+        <div class="loc-line">
+          <span class="loc-line__icon"><span class="material-symbols-rounded">schedule</span></span>
+          <div>
+            <h3>Visit hours</h3>
+            <p>{{ data.contact.hours }}</p>
+          </div>
+        </div>
+
+        <h3 class="loc-info__sub">What's nearby</h3>
+        <ul class="loc-nearby">
+          <li *ngFor="let place of loc.nearby">
+            <span class="material-symbols-rounded">{{ place.icon }}</span>
+            <span class="loc-nearby__name">{{ place.name }}</span>
+            <span class="loc-nearby__time">{{ place.time }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="loc-map" appReveal="right">
+        <iframe
+          [src]="maps[loc.id]"
+          [title]="'Map showing ' + loc.name"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-cta-section
+  title="Not sure which one suits you?"
+  subtitle="Tell us where you work or study and we'll suggest the closer branch — or visit both in one afternoon, they're just minutes apart."
+></app-cta-section>

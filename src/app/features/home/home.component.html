@@ -19,14 +19,14 @@
   </div>
 
   <div class="container hero__content">
-    <p class="hero__eyebrow" appReveal>Premium co-living · Rabale, Navi Mumbai</p>
+    <p class="hero__eyebrow" appReveal>Premium co-living · Rabale &amp; Ghansoli, Navi Mumbai</p>
     <h1 class="hero__title" appReveal [revealDelay]="80">
       Not just a PG.<br />
       <span>A place that feels like home.</span>
     </h1>
     <p class="hero__sub" appReveal [revealDelay]="160">
-      Fully-managed designer rooms with AC, Wi-Fi, geyser and daily cleaning, plus a community of 300+
-      young professionals — minus the brokers, minus the hassle.
+      Fully-furnished rooms with Wi-Fi, geyser, daily cleaning and AC or non-AC options — now at two
+      locations, Rabale and Ghansoli. Same rent at both, zero brokerage.
     </p>
 
     <div class="hero__actions" appReveal [revealDelay]="220">
@@ -39,14 +39,17 @@
     <!-- Search bar -->
     <div class="hero__search" appReveal [revealDelay]="300">
       <div class="hero__search-field">
+        <label for="hs-loc">Location</label>
+        <select id="hs-loc" [(ngModel)]="searchLocation">
+          <option value="">Both locations</option>
+          <option *ngFor="let loc of data.locations" [value]="loc.id">{{ loc.area }}{{ loc.badge ? ' (' + loc.badge + ')' : '' }}</option>
+        </select>
+      </div>
+      <div class="hero__search-field">
         <label for="hs-type">Room type</label>
         <select id="hs-type" [(ngModel)]="searchType">
           <option *ngFor="let t of roomTypes" [value]="t.value">{{ t.label }}</option>
         </select>
-      </div>
-      <div class="hero__search-field">
-        <label for="hs-date">Move-in</label>
-        <input id="hs-date" type="date" [(ngModel)]="moveIn" [min]="today" [max]="maxDate" />
       </div>
       <div class="hero__search-field">
         <label for="hs-budget">Budget</label>
@@ -96,7 +99,7 @@
     <app-section-heading
       eyebrow="Rooms & suites"
       title="Pick the room that fits your life"
-      subtitle="Four thoughtfully designed tiers — from friendly triple sharing to a studio loft of your own. Every one air-conditioned, every one move-in ready."
+      subtitle="Three room types — friendly triple sharing, double sharing or a private room. Each comes in AC and non-AC, fully furnished and move-in ready, at both locations."
     ></app-section-heading>
 
     <div class="rooms-grid">
@@ -113,8 +116,31 @@
   </div>
 </section>
 
+<!-- ================= LOCATIONS ================= -->
+<section class="section section--tint" id="locations">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Two locations"
+      title="Rabale or Ghansoli — same rent, your pick"
+      subtitle="Both homes have the same rooms, the same amenities and the same team. Choose the one closer to your office or college."
+    ></app-section-heading>
+
+    <div class="loc-grid">
+      <div *ngFor="let loc of data.locations; let i = index" appReveal [revealDelay]="i * 120">
+        <app-location-card [location]="loc"></app-location-card>
+      </div>
+    </div>
+
+    <div class="section-more" appReveal>
+      <a routerLink="/locations" class="btn btn--ghost">
+        Photos, maps &amp; directions <span class="material-symbols-rounded">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= AMENITIES ================= -->
-<section class="section section--tint">
+<section class="section">
   <div class="container">
     <app-section-heading
       eyebrow="Everything handled"
@@ -190,11 +216,25 @@
     <app-section-heading
       eyebrow="Location"
       title="Five minutes from everything that matters"
-      subtitle="Rabale, Navi Mumbai 400701 — five minutes from the station, minutes from Airoli and Ghansoli's corporate hubs."
+      subtitle="Both homes are minutes from the station, with Mindspace Airoli, Reliance Corporate Park and Rabale MIDC close by."
     ></app-section-heading>
 
+    <div class="seg" role="tablist" aria-label="Choose location" appReveal>
+      <button
+        type="button"
+        role="tab"
+        class="seg__opt"
+        *ngFor="let loc of data.locations"
+        [class.active]="nearbyLocation.id === loc.id"
+        [attr.aria-selected]="nearbyLocation.id === loc.id"
+        (click)="nearbyLocation = loc"
+      >
+        <span class="material-symbols-rounded">location_on</span>{{ loc.area }}
+      </button>
+    </div>
+
     <div class="nearby-grid">
-      <div class="nearby" *ngFor="let place of data.nearby; let i = index" appReveal [revealDelay]="(i % 3) * 100">
+      <div class="nearby" *ngFor="let place of nearbyLocation.nearby">
         <span class="nearby__icon"><span class="material-symbols-rounded">{{ place.icon }}</span></span>
         <div class="nearby__body">
           <h3>{{ place.name }}</h3>
@@ -206,8 +246,8 @@
 
     <p class="nearby-address" appReveal>
       <span class="material-symbols-rounded">location_on</span>
-      {{ data.contact.address }}
-      <a routerLink="/contact">Get directions</a>
+      {{ nearbyLocation.address }}
+      <a [href]="nearbyLocation.directions" target="_blank" rel="noopener">Get directions</a>
     </p>
   </div>
 </section>
@@ -220,7 +260,7 @@
         align="left"
         eyebrow="Good to know"
         title="Questions everyone asks first"
-        subtitle="Deposits, notice periods, food, curfews (spoiler: there aren't any) — the honest answers, upfront."
+        subtitle="Deposits, notice periods, locations, curfews (spoiler: there aren't any) — the honest answers, upfront."
       ></app-section-heading>
       <a routerLink="/faq" class="btn btn--ghost" appReveal>
         Read all FAQs <span class="material-symbols-rounded">arrow_forward</span>

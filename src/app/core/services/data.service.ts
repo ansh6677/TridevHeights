@@ -3,14 +3,15 @@ import {
   Amenity,
   Faq,
   GalleryImage,
-  NearbyPlace,
+  LocationId,
+  PgLocation,
   Room,
   Stat,
   Testimonial,
   WhyUsPoint
 } from '../models';
 
-// All photography lives in public/images/ (rooms/ and gallery/) — all real photos of the property.
+// All photography lives in public/images/ (rooms/, ghansoli/, hero/) — all real photos of the properties.
 
 @Injectable({ providedIn: 'root' })
 export class DataService {
@@ -20,14 +21,89 @@ export class DataService {
     phone2: '+91 82105 75533',
     phone2Href: 'tel:+918210575533',
     whatsapp: 'https://wa.me/918319023587',
+    whatsappText: 'https://wa.me/918319023587?text=Hi%20Tridev%20Heights!%20I%27d%20like%20to%20know%20more%20about%20your%20rooms.',
     email: 'tridevheight@gmail.com',
     instagram: 'https://www.instagram.com/tridevheights1',
     instagramHandle: '@tridevheights1',
     tagline: 'A comfortable stay',
-    address: 'Tridev Heights, Rabale, Navi Mumbai 400701',
-    hours: 'Visits daily, 9:00 AM – 8:00 PM',
-    mapEmbed: 'https://www.google.com/maps?q=Rabale,+Navi+Mumbai+400701&output=embed'
+    address: 'Rabale & Ghansoli, Navi Mumbai 400701',
+    hours: 'Visits daily, 9:00 AM – 8:00 PM'
   };
+
+  /**
+   * Our properties. Rent, deposit and room types are identical at both —
+   * only the address changes. Add a new branch here and it shows up on the
+   * home page, Locations page, contact page, footer and both forms.
+   */
+  readonly locations: PgLocation[] = [
+    {
+      id: 'rabale',
+      name: 'Tridev Heights, Rabale',
+      area: 'Rabale',
+      tagline: 'Our first home — minutes from Rabale station and the MIDC belt.',
+      address: 'Vatsalya Vithoba Heights, Khadan Talav Road, Gothivali, Rabale, Navi Mumbai 400701',
+      landmark: '5 min from Rabale railway station',
+      phones: [
+        { label: '+91 83190 23587', href: 'tel:+918319023587' },
+        { label: '+91 82105 75533', href: 'tel:+918210575533' }
+      ],
+      mapEmbed: 'https://maps.google.com/maps?q=19.1370638,72.9998913&z=16&output=embed',
+      mapLink: 'https://www.google.com/maps/search/?api=1&query=Tridev+Heights+PG&query_place_id=ChIJLadS1I_B5zsR_vLqWA0HQQE',
+      directions: 'https://www.google.com/maps/dir/?api=1&destination=Tridev+Heights+PG&destination_place_id=ChIJLadS1I_B5zsR_vLqWA0HQQE',
+      cover: 'images/rooms/double-sharing-5.jpg',
+      highlights: ['Triple, double & private rooms', 'AC & non-AC options', 'Boys & girls'],
+      photos: [
+        { src: 'images/rooms/triple-sharing-5.jpg', alt: 'Rabale — triple sharing room', category: 'Rabale' },
+        { src: 'images/rooms/double-sharing-5.jpg', alt: 'Rabale — double sharing room', category: 'Rabale' },
+        { src: 'images/rooms/double-sharing-7.jpg', alt: 'Rabale — double sharing room, window side', category: 'Rabale' },
+        { src: 'images/rooms/single-room-1.jpg', alt: 'Rabale — private single room', category: 'Rabale' }
+      ],
+      nearby: [
+        { icon: 'train', name: 'Rabale railway station', time: '5 min', tag: 'Connectivity' },
+        { icon: 'factory', name: 'Rabale MIDC', time: '6 min', tag: 'Work' },
+        { icon: 'apartment', name: 'Mindspace IT Park, Airoli', time: '10 min', tag: 'Work' },
+        { icon: 'business_center', name: 'Reliance Corporate Park, Ghansoli', time: '12 min', tag: 'Work' },
+        { icon: 'local_hospital', name: 'Terna Hospital, Nerul', time: '18 min', tag: 'Essentials' },
+        { icon: 'shopping_bag', name: 'Inorbit Mall, Vashi', time: '20 min', tag: 'Shopping' }
+      ]
+    },
+    {
+      id: 'ghansoli',
+      name: 'Tridev Heights, Ghansoli',
+      area: 'Ghansoli',
+      badge: 'New',
+      tagline: 'Our newest home — right by Reliance Corporate Park and Ghansoli station.',
+      address: 'Jai Malhar Apartment, B-Wing, near Maratha Motors, Sector 16, Talavali, Ghansoli, Navi Mumbai 400701',
+      landmark: 'Near Maratha Motors, Sector 16',
+      phones: [
+        { label: '+91 83190 23587', href: 'tel:+918319023587' },
+        { label: '+91 91373 17942', href: 'tel:+919137317942' }
+      ],
+      mapEmbed: 'https://maps.google.com/maps?q=19.1265056,72.9931825&z=16&output=embed',
+      mapLink: 'https://www.google.com/maps/search/?api=1&query=Tridev+heights+pg&query_place_id=ChIJq2g4FADH5zsR_I73VJr8ltY',
+      directions: 'https://www.google.com/maps/dir/?api=1&destination=Tridev+heights+pg&destination_place_id=ChIJq2g4FADH5zsR_I73VJr8ltY',
+      cover: 'images/ghansoli/double-room-2.jpg',
+      highlights: ['Same rent as Rabale', 'AC & non-AC options', 'Covered bike parking'],
+      photos: [
+        { src: 'images/ghansoli/building-front.jpg', alt: 'Ghansoli — Jai Malhar Apartment, front view', category: 'Ghansoli' },
+        { src: 'images/ghansoli/triple-room-1.jpg', alt: 'Ghansoli — triple sharing room', category: 'Ghansoli' },
+        { src: 'images/ghansoli/double-room-1.jpg', alt: 'Ghansoli — double sharing room', category: 'Ghansoli' },
+        { src: 'images/ghansoli/double-room-2.jpg', alt: 'Ghansoli — double sharing room, window side', category: 'Ghansoli' },
+        { src: 'images/ghansoli/triple-room-2.jpg', alt: 'Ghansoli — spacious triple sharing room', category: 'Ghansoli' },
+        { src: 'images/ghansoli/entrance.jpg', alt: 'Ghansoli — B-Wing entrance', category: 'Ghansoli' },
+        { src: 'images/ghansoli/parking.jpg', alt: 'Ghansoli — covered two-wheeler parking', category: 'Ghansoli' },
+        { src: 'images/ghansoli/building-side.jpg', alt: 'Ghansoli — building and car parking', category: 'Ghansoli' }
+      ],
+      nearby: [
+        { icon: 'train', name: 'Ghansoli railway station', time: '5 min', tag: 'Connectivity' },
+        { icon: 'business_center', name: 'Reliance Corporate Park', time: '8 min', tag: 'Work' },
+        { icon: 'add_road', name: 'Thane–Belapur Road', time: '3 min', tag: 'Connectivity' },
+        { icon: 'factory', name: 'Rabale MIDC', time: '10 min', tag: 'Work' },
+        { icon: 'apartment', name: 'Mindspace IT Park, Airoli', time: '15 min', tag: 'Work' },
+        { icon: 'shopping_bag', name: 'Inorbit Mall, Vashi', time: '20 min', tag: 'Shopping' }
+      ]
+    }
+  ];
 
   /**
    * Hero background slideshow — HD interior shots colour-graded to the site's
@@ -43,6 +119,7 @@ export class DataService {
 
   /** Golden marquee ribbon items. */
   readonly marquee = [
+    'Now open in Ghansoli',
     'Zero brokerage, always',
     'Washing machine access',
     '24×7 CCTV & caretaker',
@@ -61,10 +138,10 @@ export class DataService {
       type: 'triple',
       typeLabel: 'Triple sharing',
       occupancyLabel: '3 sharing',
-      tagline: 'The smart start — full comfort at the friendliest price in Rabale.',
+      tagline: 'The smart start — full comfort at the friendliest price in Navi Mumbai.',
       description: [
         'Our triple sharing rooms are built for young professionals who want a well-run home without stretching the budget. Three single beds, individual wardrobes and dedicated charging points for every resident.',
-        'Prefer to sleep cool? The same room is available with air conditioning — just pick the AC option when you book.'
+        'Prefer to sleep cool? The same room is available with air conditioning — just pick the AC option when you book. Available at both Rabale and Ghansoli, same rent.'
       ],
       price: 6500,
       priceAc: 8500,
@@ -74,7 +151,9 @@ export class DataService {
       reviews: 96,
       image: 'images/rooms/triple-sharing-5.jpg',
       gallery: [
-        'images/rooms/triple-sharing-5.jpg'
+        'images/rooms/triple-sharing-5.jpg',
+        'images/ghansoli/triple-room-1.jpg',
+        'images/ghansoli/triple-room-2.jpg'
       ],
       features: [
         { icon: 'bed', label: '3 single beds' },
@@ -98,7 +177,7 @@ export class DataService {
       tagline: 'The sweet spot — space of your own, one flatmate for company.',
       description: [
         'The most-loved room at Tridev Heights. Two single beds with premium mattresses, generous wardrobes, a shared study desk and big windows that keep the room bright all day.',
-        'Choose the AC variant for year-round comfort — same room, same service, cooler nights.'
+        'Choose the AC variant for year-round comfort — same room, same service, cooler nights. Available at both Rabale and Ghansoli, same rent.'
       ],
       price: 8000,
       priceAc: 10000,
@@ -111,7 +190,9 @@ export class DataService {
         'images/rooms/double-sharing-5.jpg',
         'images/rooms/double-sharing-4.jpg',
         'images/rooms/double-sharing-7.jpg',
-        'images/rooms/double-sharing-8.jpg'
+        'images/rooms/double-sharing-8.jpg',
+        'images/ghansoli/double-room-1.jpg',
+        'images/ghansoli/double-room-2.jpg'
       ],
       features: [
         { icon: 'bed', label: '2 single beds' },
@@ -166,7 +247,7 @@ export class DataService {
 
   readonly amenities: Amenity[] = [
     { icon: 'wifi', name: 'Fibre Wi-Fi, 500 Mbps', description: 'High-speed internet in every room — built for calls, streaming and everything in between.', category: 'Comfort & rooms' },
-    { icon: 'ac_unit', name: 'Air-conditioned rooms', description: 'Available in every room, serviced quarterly, silent by design.', category: 'Comfort & rooms' },
+    { icon: 'ac_unit', name: 'AC or non-AC — your call', description: 'Every room type comes in an AC variant. Units are serviced regularly and quiet by design.', category: 'Comfort & rooms' },
     { icon: 'shower', name: 'Instant geyser', description: 'Hot water on tap in every bathroom, round the clock.', category: 'Comfort & rooms' },
     { icon: 'local_laundry_service', name: 'Washing machine', description: 'Shared washing machines on every floor — do your own laundry on your own schedule.', category: 'Comfort & rooms' },
     { icon: 'door_sliding', name: 'Personal cupboard', description: 'A full-size lockable wardrobe for every resident, no sharing.', category: 'Comfort & rooms' },
@@ -217,9 +298,10 @@ export class DataService {
   ];
 
   readonly faqs: Faq[] = [
-    { q: 'What exactly is included in the monthly rent?', a: 'Your bed or room, AC, Wi-Fi, geyser, washing machine access, gas stove, personal fridge and cupboard, daily cleaning, 24×7 CCTV and an on-site caretaker. No hidden "maintenance" line items.', category: 'General' },
+    { q: 'Where are your PGs located?', a: 'We have two properties in Navi Mumbai: Rabale (Gothivali, 5 minutes from Rabale station) and Ghansoli (Jai Malhar Apartment, Sector 16, near Maratha Motors). Rent, deposit and room types are exactly the same at both — pick whichever is closer to your office or college.', category: 'General' },
+    { q: 'What exactly is included in the monthly rent?', a: 'Your bed or room, Wi-Fi, geyser, washing machine access, gas stove, personal fridge and cupboard, daily cleaning, 24×7 CCTV and an on-site caretaker. Choose an AC room and AC is included in that rent too. No hidden "maintenance" line items.', category: 'General' },
     { q: 'Is there a lock-in period or notice period?', a: 'No lock-in. We ask for a 30-day notice before you move out, and your refundable deposit is returned within 7 working days of checkout.', category: 'Booking & payments' },
-    { q: 'How do I book a bed?', a: 'Book a free visit (takes 30 minutes, chai included), pick your room, pay a token of ₹2,000 to reserve it, and complete the deposit before move-in. The token adjusts against your first month.', category: 'Booking & payments' },
+    { q: 'How do I book a bed?', a: 'Book a free visit at Rabale or Ghansoli (takes 30 minutes, chai included), pick your room, pay a token of ₹2,000 to reserve it, and complete the deposit before move-in. The token adjusts against your first month.', category: 'Booking & payments' },
     { q: 'Is Tridev Heights for men or women?', a: 'Both. We run separate, access-controlled wings for men and women on different floors.', category: 'General' },
     { q: 'Are there curfews or visitor restrictions?', a: 'No curfews — residents can come and go anytime. Visitors are welcome in common areas from 9 AM to 9 PM after a quick sign-in with the caretaker; overnight guests are not permitted.', category: 'Living here' },
     { q: 'How does the washing machine work?', a: 'Shared washing machines are available on every floor, included in your rent — just bring your own detergent and use them whenever suits you. Prefer not to do it yourself? Our paid wash & fold service handles it for you.', category: 'Services' },
@@ -230,14 +312,22 @@ export class DataService {
   ];
 
   readonly gallery: GalleryImage[] = [
-    { src: 'images/rooms/triple-sharing-5.jpg', alt: 'Triple sharing room, three beds', category: 'Rooms', span: 'wide' },
-    { src: 'images/rooms/double-sharing-5.jpg', alt: 'Double sharing room', category: 'Rooms' },
-    { src: 'images/rooms/double-sharing-7.jpg', alt: 'Double sharing room, window side', category: 'Rooms', span: 'tall' },
-    { src: 'images/rooms/double-sharing-8.jpg', alt: 'Double sharing room, window and plants', category: 'Rooms' },
-    { src: 'images/rooms/single-room-1.jpg', alt: 'Single sharing room', category: 'Rooms' },
-    { src: 'images/rooms/single-room-2.jpg', alt: 'Single sharing room, bed detail', category: 'Rooms' },
-    { src: 'images/rooms/single-room-3.jpg', alt: 'Single sharing room, wardrobe detail', category: 'Rooms' },
-    { src: 'images/rooms/single-room-4.jpg', alt: 'Single sharing room, headboard detail', category: 'Rooms' }
+    { src: 'images/rooms/triple-sharing-5.jpg', alt: 'Rabale — triple sharing room, three beds', category: 'Rabale', span: 'wide' },
+    { src: 'images/ghansoli/building-front.jpg', alt: 'Ghansoli — Jai Malhar Apartment, front view', category: 'Ghansoli', span: 'tall' },
+    { src: 'images/rooms/double-sharing-5.jpg', alt: 'Rabale — double sharing room', category: 'Rabale' },
+    { src: 'images/ghansoli/triple-room-1.jpg', alt: 'Ghansoli — triple sharing room', category: 'Ghansoli' },
+    { src: 'images/rooms/double-sharing-7.jpg', alt: 'Rabale — double sharing room, window side', category: 'Rabale', span: 'tall' },
+    { src: 'images/ghansoli/double-room-1.jpg', alt: 'Ghansoli — double sharing room', category: 'Ghansoli' },
+    { src: 'images/rooms/double-sharing-8.jpg', alt: 'Rabale — double sharing room, window and plants', category: 'Rabale' },
+    { src: 'images/ghansoli/double-room-2.jpg', alt: 'Ghansoli — double sharing room, window side', category: 'Ghansoli' },
+    { src: 'images/rooms/single-room-1.jpg', alt: 'Rabale — private single room', category: 'Rabale' },
+    { src: 'images/ghansoli/triple-room-2.jpg', alt: 'Ghansoli — spacious triple sharing room', category: 'Ghansoli', span: 'wide' },
+    { src: 'images/rooms/single-room-2.jpg', alt: 'Rabale — single room, bed detail', category: 'Rabale' },
+    { src: 'images/ghansoli/entrance.jpg', alt: 'Ghansoli — B-Wing entrance', category: 'Ghansoli', span: 'tall' },
+    { src: 'images/rooms/single-room-3.jpg', alt: 'Rabale — single room, wardrobe detail', category: 'Rabale' },
+    { src: 'images/ghansoli/parking.jpg', alt: 'Ghansoli — covered two-wheeler parking', category: 'Ghansoli' },
+    { src: 'images/rooms/single-room-4.jpg', alt: 'Rabale — single room, headboard detail', category: 'Rabale' },
+    { src: 'images/ghansoli/building-side.jpg', alt: 'Ghansoli — building and car parking', category: 'Ghansoli' }
   ];
 
   readonly stats: Stat[] = [
@@ -247,21 +337,21 @@ export class DataService {
     { value: 24, suffix: '×7', label: 'Security & support' }
   ];
 
-  readonly nearby: NearbyPlace[] = [
-    { icon: 'train', name: 'Rabale railway station', time: '5 min', tag: 'Connectivity' },
-    { icon: 'apartment', name: 'Mindspace IT Park, Airoli', time: '10 min', tag: 'Work' },
-    { icon: 'business_center', name: 'Reliance Corporate Park, Ghansoli', time: '12 min', tag: 'Work' },
-    { icon: 'factory', name: 'Rabale MIDC', time: '6 min', tag: 'Work' },
-    { icon: 'shopping_bag', name: 'Inorbit Mall, Vashi', time: '20 min', tag: 'Shopping' },
-    { icon: 'local_hospital', name: 'Terna Hospital, Nerul', time: '18 min', tag: 'Essentials' }
-  ];
 
   readonly whyUs: WhyUsPoint[] = [
     { icon: 'handshake', title: 'Zero brokerage, one deposit', text: 'A transparent licence agreement, a single refundable deposit, and rent that already includes everything. No agents, no surprises.' },
     { icon: 'home_work', title: 'Fully managed, hotel-grade', text: 'Housekeeping, washing machines, AC servicing, maintenance — run by an on-site team with a 24-hour ticket resolution promise.' },
     { icon: 'diversity_3', title: 'A community, not a corridor', text: 'Festival celebrations, birthday surprises and a WhatsApp group that actually stays active. 300+ residents who know each other\u2019s names.' },
-    { icon: 'location_on', title: 'Rabale\u2019s best address', text: 'Five minutes from Rabale station, ten from Mindspace Airoli — every corporate hub of Navi Mumbai within easy reach.' }
+    { icon: 'location_on', title: 'Two addresses, one standard', text: 'Rabale and Ghansoli — both minutes from the station, with Mindspace Airoli and Reliance Corporate Park close by. Same rent, same care.' }
   ];
+
+  getLocation(id: string | null | undefined): PgLocation | undefined {
+    return this.locations.find((l) => l.id === id);
+  }
+
+  isLocationId(id: string | null | undefined): id is LocationId {
+    return this.locations.some((l) => l.id === id);
+  }
 
   getRoomBySlug(slug: string): Room | undefined {
     return this.rooms.find((r) => r.slug === slug);
